@@ -1,11 +1,10 @@
 [versions]
 agp = "9.0.1"
 androidxLifecycleRuntimeKtx = "2.10.0"
-compose = "2.4.3"
-composeM3 = "2.4.3"
 converterGson = "3.0.0"
 coreSplashscreen = "1.2.0"
-datastorePreferencesCore = "1.2.0"
+datastorePreferencesCore = "1.3.0"
+graphicsPath = "1.1.0"
 glance = "1.1.1"
 room = "2.8.4"
 glanceMaterial3 = "1.1.1"
@@ -43,10 +42,12 @@ uiTextGoogleFonts = "1.10.4"
 mockito = "5.10.0"
 mockitoKotlin = "5.4.0"
 coroutinesTest = "1.10.2"
+kotlinxDatetime = "0.7.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
+androidx-graphics-path = { module = "androidx.graphics:graphics-path", version.ref = "graphicsPath" }
 androidx-datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "datastorePreferencesCore" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastorePreferencesCore" }
 androidx-datastore-preferences-rxjava3 = { module = "androidx.datastore:datastore-preferences-rxjava3", version.ref = "datastorePreferencesCore" }
@@ -60,10 +61,7 @@ androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-view
 androidx-lifecycle-viewmodel-ktx-v220 = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtxVersion" }
 androidx-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 androidx-navigation-fragment-compose = { module = "androidx.navigation:navigation-fragment-compose", version.ref = "navigationFragmentCompose" }
-compose-m3 = { module = "com.patrykandpatrick.vico:compose-m3", version.ref = "composeM3" }
-compose = { module = "com.patrykandpatrick.vico:compose", version.ref = "compose" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "converterGson" }
-core = { module = "com.patrykandpatrick.vico:core", version.ref = "compose" }
 glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glanceMaterial3" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
@@ -102,10 +100,12 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-ui-text-google-fonts = { group = "androidx.compose.ui", name = "ui-text-google-fonts", version.ref = "uiTextGoogleFonts" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockitoKotlin" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 

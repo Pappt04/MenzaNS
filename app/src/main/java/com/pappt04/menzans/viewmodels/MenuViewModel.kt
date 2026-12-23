@@ -23,7 +23,7 @@ class MenuViewModel(
     private val menuRepository: MenuRepository,
 ) : ViewModel() {
 
-    // --- Today's menu (used by TodayMenuCard on Dashboard) ---
+    // --- Today's menu (used by the home screen) ---
 
     private val _menu = MutableStateFlow<DayMenu?>(null)
     val menu: StateFlow<DayMenu?> = _menu.asStateFlow()
@@ -58,7 +58,7 @@ class MenuViewModel(
         }
     }
 
-    // --- Week menu (used by MenuTab in InfoScreen) ---
+    // --- Week menu (used by the menu screen) ---
 
     private val _weekMenu = MutableStateFlow<Map<String, DayMenu>?>(null)
     val weekMenu: StateFlow<Map<String, DayMenu>?> = _weekMenu.asStateFlow()
@@ -85,7 +85,9 @@ class MenuViewModel(
     }
 
     fun fetchWeekMenu() {
-        if (_weekMenu.value != null) return  // Already have data — use cache
+        // Use the cached week only while it still covers today; otherwise re-fetch (stale-menu guard).
+        val todayKey = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date())
+        if (_weekMenu.value?.containsKey(todayKey) == true) return
         if (isFetchingWeek) return           // Already in flight
         isFetchingWeek = true
         viewModelScope.launch {

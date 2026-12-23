@@ -2,6 +2,7 @@ package com.pappt04.menzans.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.googlefonts.Font
 import androidx.compose.ui.text.googlefonts.GoogleFont
 import com.pappt04.menzans.R
@@ -13,30 +14,12 @@ val provider =
         certificates = R.array.com_google_android_gms_fonts_certs,
     )
 
-val bodyFontFamily =
-    FontFamily(
-        Font(
-            googleFont = GoogleFont("Outfit"),
-            fontProvider = provider,
-        ),
-    )
+private fun outfit(vararg weights: FontWeight) =
+    FontFamily(weights.map { Font(googleFont = GoogleFont("Outfit"), fontProvider = provider, weight = it) })
 
-val displayFontFamily =
-    FontFamily(
-        Font(
-            googleFont = GoogleFont("Outfit"),
-            fontProvider = provider,
-        ),
-    )
+val bodyFontFamily = outfit(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold)
 
-val megatitleFont =
-    FontFamily(
-        Font(
-            googleFont = GoogleFont("Outfit"),
-            fontProvider = provider,
-            weight = androidx.compose.ui.text.font.FontWeight.Bold
-        ),
-    )
+val displayFontFamily = bodyFontFamily
 
 // Default Material 3 typography values
 val baseline = Typography()

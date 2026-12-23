@@ -1,5 +1,6 @@
 package com.pappt04.menzans.di
 
+import com.pappt04.menzacard.MenzaCardReader
 import com.pappt04.menzans.data.local.datastore.CardDataStoreManager
 import com.pappt04.menzans.data.local.datastore.MealDataStoreManager
 import com.pappt04.menzans.data.local.datastore.SettingsDataStoreManager
@@ -38,10 +39,13 @@ val appModule: Module =
         // Service
         single { RetrofitClient.apiService }
 
+        // Student card (NFC)
+        single { MenzaCardReader(androidContext()) }
+
         // Repositories
         single { UserRepository(get(), get()) }
         single { MealRepository(get()) }
-        single { CardRepository(get()) }
+        single { CardRepository(get(), androidContext()) }
         single { SettingsRepository(get()) }
         single { WaitTimeRepository(get()) }
         single { MenuRepository(get()) }
@@ -49,7 +53,7 @@ val appModule: Module =
         single { GeofenceRepository(get(), get(), androidContext()) }
 
         // ViewModels
-        viewModel { MainViewModel(get(), get(), get()) }
+        viewModel { MainViewModel(get(), get(), get(), get(), get()) }
         viewModel { DashboardViewModel(get(), get(), get(), get()) }
         viewModel { StatisticsViewModel(get(), get()) }
         viewModel { CardViewModel(get(), get(), get()) }

@@ -81,7 +81,7 @@ fun NotificationManager.sendAteMealNotification(
                     timeEntered,
                     timeExited,
                 ),
-            ).setSmallIcon(R.mipmap.ic_launcher_monochrome_foreground)
+            ).setSmallIcon(R.drawable.applogo_vector)
             .setContentIntent(tapPendingIntent)
             .setAutoCancel(true)
             .addAction(0, context.getString(R.string.no), dismissPendingIntent)
@@ -105,7 +105,7 @@ fun NotificationManager.sendAutomaticDeductNotification(
                     minutes.toString(),
                     mealData.name.asString(context),
                 ),
-            ).setSmallIcon(R.mipmap.ic_launcher_monochrome_foreground)
+            ).setSmallIcon(R.drawable.applogo_vector)
             .setAutoCancel(true)
 
     notify(100, notification.build())
@@ -132,7 +132,7 @@ fun NotificationManager.sendTopUpReminder(
                     remaining.toString(),
                     s1,
                 ),
-            ).setSmallIcon(R.mipmap.ic_launcher_monochrome_foreground)
+            ).setSmallIcon(R.drawable.applogo_vector)
             .setAutoCancel(true)
 
     notify(101, notification.build())
@@ -147,7 +147,7 @@ fun NotificationManager.sendDummyText(
             .Builder(context, NotificationConstants.CHANNEL_IDs[1])
             .setContentTitle("Menza TEST Message")
             .setContentText(text)
-            .setSmallIcon(R.drawable.ic_launcher_background)
+            .setSmallIcon(R.drawable.applogo_vector)
 
     notify(33, notification.build())
 }

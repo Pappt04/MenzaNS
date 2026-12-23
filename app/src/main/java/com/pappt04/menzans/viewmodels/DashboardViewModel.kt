@@ -2,13 +2,16 @@ package com.pappt04.menzans.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pappt04.menzans.data.consts.CalendarData.timeFormat
 import com.pappt04.menzans.data.consts.MealSample.MealSampleBudget
 import com.pappt04.menzans.data.consts.MealSample.MealSampleSelfFinancing
 import com.pappt04.menzans.models.EatingStatisticsData
 import com.pappt04.menzans.models.MealData
 import com.pappt04.menzans.models.MealPeriod
 import com.pappt04.menzans.models.MealPreferences
+import com.pappt04.menzans.models.SettingsPreferences
 import com.pappt04.menzans.models.UiState
+import com.pappt04.menzans.models.WaitTime
 import com.pappt04.menzans.repository.MealRepository
 import com.pappt04.menzans.repository.SettingsRepository
 import com.pappt04.menzans.repository.StatisticsRepository
@@ -25,7 +28,30 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.util.Date
 import java.util.Calendar
+
+/**
+ * [minutes] is null while the first request runs and when it failed. [trend] is -1, 0 or 1.
+ * [forecastFrom] is the day the queue forecast was made, null if unknown.
+ */
+data class WaitState(
+    val minutes: Int? = null,
+    val trend: Int = 0,
+    val isLoading: Boolean = true,
+    val forecastFrom: LocalDate? = null,
+)
+
+internal fun WaitTime?.toWaitState(): WaitState {
+    val minutes = this?.waittime?.toIntOrNull()
+    return WaitState(
+        minutes = minutes,
+        trend = if (minutes == null) 0 else trajectory?.toIntOrNull() ?: 0,
+        isLoading = false,
+        forecastFrom = this?.forecast?.updatedOn?.let { runCatching { OffsetDateTime.parse(it).toLocalDate() }.getOrNull() },
+    )
+}
 
 class DashboardViewModel(
     private val mealRepository: MealRepository,
@@ -33,6 +59,9 @@ class DashboardViewModel(
     private val settingsRepository: SettingsRepository,
     private val statisticsRepository: StatisticsRepository,
 ) : ViewModel() {
+
+    val settings: StateFlow<SettingsPreferences> = settingsRepository.getSettings()
+        .stateIn(viewModelScope, SharingStarted.Lazily, SettingsPreferences())
 
     val meals: StateFlow<List<MealData>> = settingsRepository.getSettings()
         .map { if (it.budget) MealSampleBudget else MealSampleSelfFinancing }
@@ -44,39 +73,55 @@ class DashboardViewModel(
     private val _graphState = MutableStateFlow<UiState>(UiState.Empty)
     val graphState: StateFlow<UiState> = _graphState.asStateFlow()
 
-    private val _currentMeal = MutableStateFlow<String?>(null)
-    val currentMeal: StateFlow<String?> = _currentMeal.asStateFlow()
-
     private val _forecastDay = MutableStateFlow(-1)
     val forecastDay: StateFlow<Int> = _forecastDay.asStateFlow()
 
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
 
-    private val _refreshTick = MutableStateFlow(0)
-    val refreshTick: StateFlow<Int> = _refreshTick.asStateFlow()
+    private val _wait = MutableStateFlow(WaitState())
+    val wait: StateFlow<WaitState> = _wait.asStateFlow()
 
     private val _tokenWarningEvent = MutableSharedFlow<Pair<Int, Int>>(extraBufferCapacity = 3)
     val tokenWarningEvent: SharedFlow<Pair<Int, Int>> = _tokenWarningEvent.asSharedFlow()
 
-    fun addMealEvent(meal: EatingStatisticsData) {
-        viewModelScope.launch { statisticsRepository.addMealEvent(meal) }
-    }
-
-    fun saveMealCounts(changedIndex: Int,prefs: MealPreferences) {
+    /** Buys (+1) or returns (-1) one token. Does nothing without the funds or the token for it. */
+    fun changeTokens(meal: Int, by: Int) {
         viewModelScope.launch {
-            mealRepository.saveMealCounts(prefs)
-            val settings = settingsRepository.getSettings().first()
-            val checks = listOf(
-                Pair(prefs.breakfast, settings.breakfastTokenWarning),
-                Pair(prefs.lunch, settings.lunchTokenWarning),
-                Pair(prefs.dinner, settings.dinnerTokenWarning),
-            )
-            if(checks[changedIndex].first in 0.. checks[changedIndex].second)
-                _tokenWarningEvent.emit(changedIndex to checks[changedIndex].first)
+            val price = meals.value[meal].price
+            mealRepository.updateMealCounts {
+                val updated = it.withCount(meal, it.count(meal) + by).copy(balance = it.balance - by * price)
+                if (updated.count(meal) < 0 || updated.balance < 0) it else updated
+            }
         }
     }
 
+    fun addToBalance(amount: Int) {
+        viewModelScope.launch {
+            mealRepository.updateMealCounts { it.copy(balance = (it.balance + amount).coerceAtLeast(0)) }
+        }
+    }
+
+    /** Takes one token and logs the meal in the statistics. */
+    fun useToken(meal: Int) {
+        viewModelScope.launch {
+            if (mealRepository.getMealCounts().first().count(meal) == 0) return@launch
+            val left = mealRepository.decrementMealCount(meal)
+            val now = timeFormat.format(Date())
+            val limits = settingsRepository.getSettings().first()
+                .run { listOf(breakfastTokenWarning, lunchTokenWarning, dinnerTokenWarning) }
+            if (left <= limits[meal]) _tokenWarningEvent.emit(meal to left)
+            statisticsRepository.addMealEvent(EatingStatisticsData(LocalDate.now(), now, now, meals.value[meal].name))
+        }
+    }
+
+    fun fetchWait() {
+        viewModelScope.launch { loadWait() }
+    }
+
+    private suspend fun loadWait() {
+        _wait.value = waitTimeRepository.getWaitTime().getOrNull().toWaitState()
+    }
 
     private fun detectCurrentOrNextMeal(): Pair<Int, String> {
         val cal = Calendar.getInstance()
@@ -108,7 +153,7 @@ class DashboardViewModel(
     fun refresh() {
         viewModelScope.launch {
             _isRefreshing.value = true
-            _refreshTick.value++
+            loadWait()
             _graphState.value = fetchMealGraph()
             _isRefreshing.value = false
         }
@@ -120,7 +165,6 @@ class DashboardViewModel(
      */
     private suspend fun fetchMealGraph(): UiState {
         val (startDay, meal) = detectCurrentOrNextMeal()
-        _currentMeal.value = meal
 
         for (offset in 0 until 7) {
             val day = (startDay + offset) % 7

@@ -8,9 +8,6 @@
     <string name="discard">Odbaci</string>
     <string name="save">Sačuvaj</string>
     <string name="share">Podeli</string>
-    <string name="international_student_identity_card_logo_description">Logo internacionalne studentske kartice</string>
-    <string name="logo_off_european_youth_card_description">Logo Evropskih Mladih</string>
-    <string name="coat_of_arms_of_serbia_description">Grb Srbije</string>
     <string name="surname">Prezime</string>
     <string name="name">Ime</string>
     <string name="studies_at">Studira na</string>
@@ -26,7 +23,6 @@
     <string name="balance">Račun</string>
     <string name="file_successfully_saved">Fajl je uspešno sačuvan</string>
     <string name="ok">OK</string>
-    <string name="remaining">Ostalo</string>
     <string name="monday">P</string>
     <string name="tuesday">U</string>
     <string name="wednesday">S</string>
@@ -34,9 +30,6 @@
     <string name="friday">P</string>
     <string name="saturday">S</string>
     <string name="sunday">N</string>
-    <string name="subtract">Oduzmi</string>
-    <string name="consume">Potroši</string>
-    <string name="add">Dodaj</string>
     <string name="record_your_consumed_meals_notification">Zabiležete svoje konzumirane obroke</string>
     <string name="we_think_you_were_at_menza_from_to_notification">Bio si na menzu od %1$s do %2$s</string>
     <string name="no">Ne</string>
@@ -44,9 +37,8 @@
     <string name="twice">Da, dva puta</string>
     <string name="we_automatically_deducted_one_meal_token_for_you_notification">Automatski smo oduzeli jedan obrok</string>
     <string name="we_think_you_were_at_menza_for_there_is_a_big_chance_you_ate_notification">Mislimo da ste bili u menzi %1$s minuta i mislimo da ste jeli %2$s</string>
-    <string name="request_permission">Pristup %1$s dozvolu</string>
     <string name="menu_description">Meni</string>
-    <string name="links">Linkovi</string>
+    <string name="links">Korisni linkovi</string>
     <string name="language">Srpski</string>
     <string name="card">Karta</string>
     <string name="statistics">Statistika</string>
@@ -79,14 +71,10 @@
     <string name="reminder_that_you_only_have_tokens_on_your_card">Podsetnik da na kartici imate samo %1$s %2$s tokene</string>
     <string name="welcome_message">Vaše rešenje za upravljanje tokenima sve u jednom. Pratite stanje tokena bez napora i primajte obaveštenja kada vam ponestane. Uživajte u miru znajući da se vaši tokeni uvek uzimaju u obzir. Neka MenzaNS pojednostavi vaš studentski život. Proverite podešavanja</string>
     <string name="welcome_title">Dobrodošli u MenzaNS!</string>
-    <string name="your_monthly_token_usage">Vaša mesečna upotreba tokena</string>
-    <string name="your_weekly_token_usage">Vaša nedeljna upotreba tokena</string>
-    <string name="predicted_spending">Predviđena potrošnja</string>
     <string name="collected_data_from_current_month">Prikupljeni podaci iz tekućeg meseca</string>
-    <string name="dashboard">Tabla</string>
+    <string name="dashboard">Početna</string>
     <string name="add_meal">Dodaj obrok</string>
     <string name="add_meal_to_statistics">Dodaj obrok u statistiku</string>
-    <string name="clear_month_filter">Ukloni filter</string>
     <string name="time_of_enter">Vreme ulaska</string>
     <string name="time_of_exit">Vreme izlaska</string>
     <string name="wait_time">Vreme čekanja</string>
@@ -96,10 +84,9 @@
     <string name="explanation_BACKGROUND_LOCATION">Ponekad pratimo lokaciju u pozadini! Snimamo sistemske događaje kada ste u kantini tako da ne morate ručno da evidentirate svoje obroke. Snimamo vreme kada ulazite i izlazite iz kantine i šaljemo obaveštenje drugim korisnicima i serveru</string>
     <string name="explanation_NOTIFICATION_ACCESS">Potreban nam je pristup obaveštenjima da bismo mogli da šaljemo korisne podsetnike</string>
     <string name="time_of_day_hours">Doba dana[sat]</string>
-    <string name="metric_peak">Maks</string>
     <string name="self_financing">Samofinansiranje</string>
     <string name="budget">Budžet</string>
-    <string name="use_materialyou_theme">MaterialYou tema</string>
+    <string name="use_materialyou_theme">Boje kao na telefonu</string>
     <string name="not_enough_funds">Nema dvoljno sredstva</string>
     <string name="wait_time_min">Vreme čekanja[min]</string>
     <string name="precision">Preciznost: %1$.2f %%</string>
@@ -109,18 +96,13 @@
     <string name="developer_contact">Developer Contact</string>
     <string name="google_play">Google Play</string>
     <string name="token_warning">Obrok upozorenje</string>
-    <string name="token_warning_breakfast">Upozorenje za doručak</string>
-    <string name="token_warning_lunch">Upozorenje za ručak</string>
-    <string name="token_warning_dinner">Upozorenje za večeru</string>
     <string name="settings_section_appearance">Izgled</string>
-    <string name="settings_section_price_tokens">Cena i tokeni</string>
+    <string name="settings_section_price_tokens">Cene i bonovi</string>
     <string name="settings_section_detection">Detekcija</string>
     <string name="settings_section_permissions">Dozvole</string>
-    <string name="enable_auto_detection">Automatska detekcija</string>
-    <string name="eating_speed_threshold">Prag detekcije</string>
-    <string name="auto_deduct_token">Automatski odbiti token</string>
-    <string name="geofence_radius">Radijus geofence zone</string>
-    <string name="geofence_radius_desc">Radijus detekcije geofence zone u metrima</string>
+    <string name="enable_auto_detection">Prepoznaj posete</string>
+    <string name="auto_deduct_token">Automatski iskoristi bonove</string>
+    <string name="geofence_radius">Poluprečnik detekcije</string>
     <string name="m_unit" translatable="false">m</string>
     <string name="request">Zatražite</string>
     <string name="approximate_location">Približna lokacija</string>
@@ -147,14 +129,10 @@
     <string name="onboarding_skip">Preskoči za sada</string>
     <string name="onboarding_skip_setup">Preskoči podešavanje</string>
     <string name="onboarding_required_for_full">Potrebno za punu funkcionalnost</string>
-    <string name="report_wait_time">Prijavi vreme čekanja</string>
     <string name="wait_time_minutes">Tvoje vreme čekanja (min)</string>
-    <string name="wait_time_minutes_optional">Tvoje vreme čekanja (min, opciono)</string>
-    <string name="queue_size_optional">Broj ljudi u redu (opciono)</string>
     <string name="submit">Pošalji</string>
     <string name="wait_time_submitted">Vreme čekanja poslato, hvala!</string>
     <string name="wait_time_submit_failed">Slanje nije uspelo, pokušaj ponovo</string>
-    <string name="wait_time_unavailable">Nedostupno — povuci za osvežavanje</string>
 
     <!-- Menu error states -->
     <string name="menu_error_timeout">Zahtev je istekao — pokušajte ponovo</string>
@@ -163,27 +141,89 @@
 
     <!-- Menu / meal strings -->
     <string name="menu_loading">Učitavanje jelovnika…</string>
-    <string name="menu_unavailable">Jelovnik nije dostupan</string>
     <string name="next_meal">Sledeći: %1$s</string>
-    <string name="collapse">Skupi</string>
-    <string name="expand">Proširi</string>
     <string name="no_meal_data">Nema podataka za ovaj obrok</string>
-    <string name="tap_to_adjust">Dodirni za podešavanje</string>
-    <string name="trend_downward">Opadajući trend</string>
-    <string name="trend_upward">Rastući trend</string>
     <string name="min_unit" translatable="false">min</string>
-    <string name="today">danas</string>
     <string name="now_badge">Sada</string>
-    <string name="menu_load_error">Greška pri učitavanju jelovnika</string>
     <string name="menu_day_unavailable">Jelovnik za ovaj dan nije dostupan</string>
-    <string name="eating_threshold_desc">Prag brzine jedenja u minutima</string>
+    <string name="eating_threshold_desc">Najkraća poseta koja se računa kao obrok</string>
     <string name="token_limit_desc">Prag upozorenja za tokene</string>
-    <string name="settings_section_notifications">Obaveštenja</string>
-    <string name="summary_rsd_spent">Troškovi</string>
-    <string name="notify_threshold_breakfast">Prag zauzetosti za doručak</string>
-    <string name="notify_threshold_lunch">Prag zauzetosti za ručak</string>
-    <string name="notify_threshold_dinner">Prag zauzetosti za večeru</string>
-    <string name="busyness_forecast">Prognoza gustine</string>
-    <string name="metric_now">Sada</string>
-    <string name="summary_tokens_used">Potrošeni tokeni</string>
+
+    <!-- Student card scan -->
+    <string name="card_scan_done">Kartica je očitana. Bonovi i stanje su ažurirani.</string>
+    <string name="card_scan_moved">Kartica je prerano pomerena. Drži je mirno i pokušaj ponovo.</string>
+    <string name="card_scan_unknown">Ovo nije studentska kartica za menzu.</string>
+
+    <!-- Queue redesign -->
+    <string name="queue_short">Mali red</string>
+    <string name="queue_medium">Srednji red</string>
+    <string name="queue_long">Veliki red</string>
+    <string name="queue_usually_busy">Obično je sada gužva</string>
+    <string name="no_live_wait">Nema podataka o čekanju</string>
+    <string name="opens_at">Otvara se u</string>
+    <string name="min_wait">min čekanja</string>
+    <string name="report_wait">Prijavi čekanje</string>
+    <string name="report_wait_hint">Popuni jedno ili oba polja</string>
+    <string name="queue_size">Broj ljudi u redu</string>
+    <string name="meal_until">%1$s do %2$s</string>
+    <string name="trend_shorter">Red se smanjuje.</string>
+    <string name="trend_longer">Red se povećava.</string>
+    <string name="quiet_from">Bez gužve od %1$s.</string>
+    <string name="forecast_from">Uobičajena nedelja, nije uživo. Prognoza od %1$s</string>
+    <string name="busiest_at">Prognoza: najveća gužva u %1$s</string>
+    <string name="use_token_breakfast">Iskoristi bon za doručak</string>
+    <string name="use_token_lunch">Iskoristi bon za ručak</string>
+    <string name="use_token_dinner">Iskoristi bon za večeru</string>
+    <string name="tokens_breakfast">Bonovi za doručak</string>
+    <string name="tokens_lunch">Bonovi za ručak</string>
+    <string name="tokens_dinner">Bonovi za večeru</string>
+    <string name="token_hours_price">%1$s–%2$s, %3$d RSD po bonu</string>
+    <string name="token_return">Vrati, +%1$d RSD</string>
+    <string name="token_buy">Kupi, −%1$d RSD</string>
+    <string name="token_used">Bon je iskorišćen</string>
+    <string name="on_the_menu">Na meniju</string>
+    <string name="close">Zatvori</string>
+    <string name="done">Gotovo</string>
+    <string name="your_card">Tvoja kartica</string>
+    <string name="hold_card">Prisloni karticu uz telefon</string>
+    <string name="hold_card_hint">Ažurira bonove i stanje</string>
+    <string name="last_read">Poslednje čitanje: %1$s</string>
+    <string name="nfc_off">NFC je isključen</string>
+    <string name="nfc_off_hint">Dodirni da ga uključiš</string>
+    <string name="edit_details">Izmeni podatke</string>
+    <string name="meals">obroka</string>
+    <string name="rsd_spent">Potrošeno %1$s RSD</string>
+    <string name="meals_by_week">Obroci po nedeljama</string>
+    <string name="no_meals">Nema obroka ovog meseca</string>
+    <string name="remove_meal">Ukloni obrok</string>
+    <string name="prices">Cene</string>
+    <string name="warn_low_tokens">Upozori kad ostane malo bonova</string>
+    <string name="tokens_left">još %1$s</string>
+    <string name="busy_above">Gužva iznad</string>
+    <string name="busy_above_hint">Početna postaje crvena kad prognoza pređe ovu vrednost</string>
+    <string name="detection_details">Zona i vreme detekcije</string>
+    <string name="settings_section_more">Još</string>
+    <string name="faculty_sites">Sajtovi fakulteta</string>
+    <string name="delete_my_data">Obriši moje podatke</string>
+    <string name="last_transaction">Poslednja transakcija</string>
+    <string name="purchase">Kupovina ili dopuna</string>
+    <string name="menza_xp">Menza XP</string>
+    <string name="left_to_buy">Još za kupovinu</string>
+    <string name="for_next_month">Za sledeći mesec</string>
+    <string name="card_expires_today">Kartica ističe danas</string>
+    <plurals name="card_expired">
+        <item quantity="one">Kartica je istekla pre %d dan</item>
+        <item quantity="few">Kartica je istekla pre %d dana</item>
+        <item quantity="other">Kartica je istekla pre %d dana</item>
+    </plurals>
+    <plurals name="card_expires_in">
+        <item quantity="one">Kartica ističe za %d dan</item>
+        <item quantity="few">Kartica ističe za %d dana</item>
+        <item quantity="other">Kartica ističe za %d dana</item>
+    </plurals>
+    <plurals name="meals_expired">
+        <item quantity="one">%d neiskorišćen obrok je istekao</item>
+        <item quantity="few">%d neiskorišćena obroka su istekla</item>
+        <item quantity="other">%d neiskorišćenih obroka je isteklo</item>
+    </plurals>
 </resources>

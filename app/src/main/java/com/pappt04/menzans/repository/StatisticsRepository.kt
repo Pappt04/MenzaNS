@@ -38,6 +38,13 @@ class StatisticsRepository(
         return mealEventDao.getEventsForDateRange(startDate, endDate).map { toModel(it) }
     }
 
+    /** @param since "HH:mm" */
+    suspend fun isLoggedToday(meal: Uitext, since: String): Boolean {
+        val today = LocalDate.now()
+        return mealEventDao.getEventsForDateRange(today, today)
+            .any { it.mealType == findEngMeal(meal) && it.timeEntered >= since }
+    }
+
     suspend fun addMealEvent(mealData: EatingStatisticsData) {
         mealEventDao.insert(toEntity(mealData))
 

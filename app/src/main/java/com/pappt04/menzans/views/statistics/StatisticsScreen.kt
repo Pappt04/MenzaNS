@@ -1,20 +1,24 @@
 package com.pappt04.menzans.views.statistics
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ArrowDropDown
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -24,219 +28,184 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pappt04.menzans.R
-import com.pappt04.menzans.data.consts.CalendarData.monthFormat
-import com.pappt04.menzans.ui.theme.Spacing
-import com.pappt04.menzans.data.consts.CalendarData.monthNames
 import com.pappt04.menzans.data.consts.MealSample
 import com.pappt04.menzans.data.consts.MealSample.MealSampleBudget
 import com.pappt04.menzans.models.EatingStatisticsData
+import com.pappt04.menzans.ui.theme.LocalFieldColors
 import com.pappt04.menzans.viewmodels.StatisticsViewModel
-import com.pappt04.menzans.views.common.AnimatedAppearance
+import com.pappt04.menzans.views.common.FieldScreen
+import com.pappt04.menzans.views.common.SettingsButton
+import com.pappt04.menzans.views.common.appLocale
+import com.pappt04.menzans.views.common.bigNumber
 import org.koin.androidx.compose.koinViewModel
-import kotlin.time.Duration.Companion.milliseconds
+import java.text.NumberFormat
 import java.time.Month
+import java.time.YearMonth
 import java.time.format.TextStyle
-import java.util.Date
-import java.util.Locale
+
+private val MEALS = listOf(R.string.breakfast, R.string.lunch, R.string.dinner)
 
 @Composable
 fun StatisticsScreen(
-    innerpadding: PaddingValues,
+    padding: PaddingValues,
+    canScan: Boolean,
+    onSettings: () -> Unit,
     viewModel: StatisticsViewModel = koinViewModel(),
 ) {
-    val initialMonth = monthNames[monthFormat.format(Date()).toInt() - 1]
-
-    var selectedMonth by remember { mutableStateOf<String?>(monthNames[monthFormat.format(Date()).toInt() - 1]) }
-
-    val formattedStatisticsData by viewModel.statistics.collectAsState()
+    var month by rememberSaveable { mutableStateOf(YearMonth.now()) }
+    val meals by viewModel.statistics.collectAsState()
     val onBudget by viewModel.onBudgetPricing.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
-    LaunchedEffect(selectedMonth) {
-        viewModel.loadStatistics(selectedMonth ?: initialMonth)
-    }
+    LaunchedEffect(month) { viewModel.loadStatistics(month.month.name) }
 
-    LazyColumn(
-        modifier =
-            Modifier
-                .padding(innerpadding)
-                .fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        item {
-            Column {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                    contentPadding = PaddingValues(horizontal = Spacing.md),
-                ) {
-                    items(monthNames) { month ->
-                        val localizedMonth =
-                            Month.valueOf(month.uppercase()).getDisplayName(
-                                TextStyle.SHORT,
-                                Locale.getDefault(),
-                            )
-
-                        FilterChip(
-                            onClick = {
-                                selectedMonth = if (selectedMonth == month) null else month
-                            },
-                            label = { Text(localizedMonth) },
-                            selected = selectedMonth == month,
-                        )
-                    }
-                }
-                AnimatedVisibility(visible = selectedMonth != null) {
-                    TextButton(
-                        onClick = { selectedMonth = null },
-                        modifier = Modifier.padding(horizontal = Spacing.md),
-                    ) {
-                        Text(stringResource(R.string.clear_month_filter))
-                    }
-                }
-            }
-        }
-
-        item {
-            AnimatedAppearance(delay = 50.milliseconds) {
-                MonthlySummaryRow(
-                    data = formattedStatisticsData,
-                    onBudget = onBudget,
-                )
-            }
-        }
-
-        item {
-            CalendarMonthView(selectedMonth ?: initialMonth, formattedStatisticsData, viewModel)
-        }
-
-        item {
-            AnimatedAppearance(delay = 100.milliseconds) {
-                Card(
-                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-                    modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
-                ) {
-                    Text(
-                        stringResource(R.string.your_monthly_token_usage),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier
-                            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
-                            .align(Alignment.CenterHorizontally),
-                    )
-                    if (isLoading) {
-                        ChartLoadingPlaceholder()
-                    } else {
-                        MonthlyMealsChart(formattedStatisticsData)
-                    }
-                }
-            }
-        }
-        item {
-            AnimatedAppearance(delay = 200.milliseconds) {
-                Card(
-                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-                    modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
-                ) {
-                    Text(
-                        stringResource(R.string.your_weekly_token_usage),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier
-                            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
-                            .align(Alignment.CenterHorizontally),
-                    )
-                    if (isLoading) {
-                        ChartLoadingPlaceholder()
-                    } else {
-                        WeeklyMealChart(formattedStatisticsData)
-                    }
-                }
-            }
-        }
-        item {
-            AnimatedAppearance(delay = 300.milliseconds) {
-                Card(
-                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-                    modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
-                ) {
-                    Text(
-                        stringResource(R.string.predicted_spending),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier
-                            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
-                            .align(Alignment.CenterHorizontally),
-                    )
-                    if (isLoading) {
-                        ChartLoadingPlaceholder()
-                    } else {
-                        PredictedSpendingChart(selectedMonth ?: initialMonth, onBudget, formattedStatisticsData)
-                    }
-                }
-            }
-        }
+    StatisticsContent(month, meals, onBudget, isLoading, padding, onSettings, onMonth = { month = it }) {
+        CalendarMonthView(month, meals, canAdd = !canScan, viewModel)
     }
 }
 
 @Composable
-private fun ChartLoadingPlaceholder() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(160.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        CircularProgressIndicator()
-    }
-}
-
-private val tokenToIndex by lazy {
-    MealSampleBudget.withIndex().associate { (i, meal) -> meal.name to i }
-}
-
-/** Single pass over data: returns per-weekday counts for breakfast, lunch, dinner. */
-fun getWeeklyMealCounts(data: List<EatingStatisticsData>): Triple<List<Number>, List<Number>, List<Number>> {
-    val counts = Array(3) { IntArray(7) }
-    for (d in data) {
-        val mealIndex = tokenToIndex[d.tokentype] ?: continue
-        counts[mealIndex][d.date.dayOfWeek.value - 1]++
-    }
-    return Triple(counts[0].asList(), counts[1].asList(), counts[2].asList())
-}
-
-/** Single pass over data: returns total counts for breakfast, lunch, dinner. */
-fun getMealCounts(data: List<EatingStatisticsData>): Triple<Number, Number, Number> {
-    val counts = IntArray(3)
-    for (d in data) {
-        val mealIndex = tokenToIndex[d.tokentype] ?: continue
-        counts[mealIndex]++
-    }
-    return Triple(counts[0], counts[1], counts[2])
-}
-
-/** Single pass over data: returns cumulative daily spending. O(n) instead of O(days * n * meals). */
-fun getSpentMoney(
+internal fun StatisticsContent(
+    month: YearMonth,
+    meals: List<EatingStatisticsData>,
     onBudget: Boolean,
-    selectedMonth: String,
-    data: List<EatingStatisticsData>,
-): List<Number> {
-    val daysInMonth = Month.valueOf(selectedMonth.uppercase()).maxLength()
-    val meals = MealSample.getMeals(onBudget)
-    val priceByToken = meals.associate { it.name to it.price }
+    isLoading: Boolean,
+    padding: PaddingValues,
+    onSettings: () -> Unit,
+    onMonth: (YearMonth) -> Unit,
+    calendar: @Composable () -> Unit,
+) {
+    val totals = remember(meals) { countPerMeal(meals) }
+    val spent = MealSample.getMeals(onBudget).zip(totals) { meal, count -> meal.price * count }.sum()
 
-    val dailySpending = IntArray(daysInMonth)
-    for (d in data) {
-        dailySpending[d.date.dayOfMonth - 1] += priceByToken[d.tokentype] ?: 0
+    FieldScreen(
+        padding = padding,
+        header = {
+            MonthPicker(month, onMonth)
+            Spacer(Modifier.weight(1f))
+            SettingsButton(onSettings)
+        },
+        field = {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("${totals.sum()}", style = bigNumber(84.dp), modifier = Modifier.alignByBaseline())
+                Text(
+                    stringResource(R.string.meals),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.alignByBaseline(),
+                )
+            }
+            Text(
+                stringResource(R.string.rsd_spent, NumberFormat.getIntegerInstance(appLocale()).format(spent)),
+                color = LocalFieldColors.current.muted,
+                style = MaterialTheme.typography.titleMedium,
+            )
+        },
+    ) {
+        val scheme = MaterialTheme.colorScheme
+        val colors = listOf(scheme.tertiaryContainer, scheme.primary, scheme.onSurface)
+        if (meals.isNotEmpty()) {
+            Text(stringResource(R.string.meals_by_week), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            WeeksChart(remember(month, meals) { mealsByWeek(month, meals) }, colors)
+            Column {
+                MEALS.forEachIndexed { i, label ->
+                    HorizontalDivider()
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                        Arrangement.spacedBy(12.dp),
+                        Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.size(14.dp).background(colors[i], CircleShape))
+                        Text(stringResource(label), Modifier.weight(1f))
+                        Text("${totals[i]}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        } else if (!isLoading) {
+            Text(stringResource(R.string.no_meals), color = scheme.onSurfaceVariant)
+        }
+        calendar()
     }
-
-    val result = ArrayList<Number>(daysInMonth)
-    var sum = 0
-    for (i in 0 until daysInMonth) {
-        sum += dailySpending[i]
-        result.add(sum)
-    }
-    return result
 }
+
+@Composable
+private fun MonthPicker(selected: YearMonth, onSelect: (YearMonth) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val locale = appLocale()
+    fun name(month: Month) = month.getDisplayName(TextStyle.FULL_STANDALONE, locale).replaceFirstChar { it.titlecase(locale) }
+    val color = LocalFieldColors.current.muted
+    Box {
+        TextButton({ open = true }, contentPadding = PaddingValues(0.dp)) {
+            Text(name(selected.month), color = color, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Icon(Icons.Outlined.ArrowDropDown, null, tint = color)
+        }
+        DropdownMenu(open, { open = false }) {
+            // The statistics cover the last twelve months.
+            (0L..11L).map(YearMonth.now()::minusMonths).forEach { month ->
+                DropdownMenuItem(
+                    text = { Text("${name(month.month)} ${month.year}") },
+                    onClick = {
+                        onSelect(month)
+                        open = false
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** A stacked column per calendar week: breakfast at the bottom, dinner on top. */
+@Composable
+private fun WeeksChart(weeks: List<Week>, colors: List<Color>) {
+    val unit = 180.dp / (weeks.maxOf { it.meals.sum() }).coerceAtLeast(10)
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.Bottom) {
+        weeks.forEach { week ->
+            Column(
+                Modifier.weight(1f).semantics(mergeDescendants = true) {},
+                Arrangement.spacedBy(3.dp),
+                Alignment.CenterHorizontally,
+            ) {
+                Text("${week.meals.sum()}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                for (meal in 2 downTo 0) {
+                    if (week.meals[meal] == 0) continue
+                    Box(Modifier.fillMaxWidth().height(unit * week.meals[meal]).background(colors[meal], RoundedCornerShape(5.dp)))
+                }
+                Text(
+                    if (week.first == week.last) "${week.first}" else "${week.first}–${week.last}",
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Days [first] to [last] of a month, and how many breakfasts, lunches and dinners were eaten in them. */
+internal data class Week(val first: Int, val last: Int, val meals: List<Int>)
+
+private val mealIndex by lazy { MealSampleBudget.withIndex().associate { (i, meal) -> meal.name to i } }
+
+internal fun countPerMeal(meals: List<EatingStatisticsData>): List<Int> {
+    val counts = IntArray(3)
+    meals.forEach { meal -> mealIndex[meal.tokentype]?.let { counts[it]++ } }
+    return counts.asList()
+}
+
+/** Weeks run Monday to Sunday and are cut off at the ends of the month. */
+internal fun mealsByWeek(month: YearMonth, meals: List<EatingStatisticsData>): List<Week> =
+    (1..month.lengthOfMonth())
+        .groupBy { day -> (day + month.atDay(1).dayOfWeek.value - 2) / 7 }
+        .values
+        .map { days ->
+            Week(days.first(), days.last(), countPerMeal(meals.filter { YearMonth.from(it.date) == month && it.date.dayOfMonth in days }))
+        }

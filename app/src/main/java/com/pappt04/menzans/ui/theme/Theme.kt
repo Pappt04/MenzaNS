@@ -8,7 +8,9 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
@@ -17,14 +19,14 @@ private val lightScheme = lightColorScheme(
     onPrimary = onPrimaryLight,
     primaryContainer = primaryContainerLight,
     onPrimaryContainer = onPrimaryContainerLight,
-    secondary = tertiaryLight,
-    onSecondary = onTertiaryLight,
-    secondaryContainer = tertiaryContainerLight,
-    onSecondaryContainer = onTertiaryContainerLight,
-    tertiary = secondaryLight,
-    onTertiary = onSecondaryLight,
-    tertiaryContainer = secondaryContainerLight,
-    onTertiaryContainer = onSecondaryContainerLight,
+    secondary = secondaryLight,
+    onSecondary = onSecondaryLight,
+    secondaryContainer = secondaryContainerLight,
+    onSecondaryContainer = onSecondaryContainerLight,
+    tertiary = tertiaryLight,
+    onTertiary = onTertiaryLight,
+    tertiaryContainer = tertiaryContainerLight,
+    onTertiaryContainer = onTertiaryContainerLight,
     error = errorLight,
     onError = onErrorLight,
     errorContainer = errorContainerLight,
@@ -55,14 +57,14 @@ private val darkScheme = darkColorScheme(
     onPrimary = onPrimaryDark,
     primaryContainer = primaryContainerDark,
     onPrimaryContainer = onPrimaryContainerDark,
-    secondary = tertiaryDark,
-    onSecondary = onTertiaryDark,
-    secondaryContainer = tertiaryContainerDark,
-    onSecondaryContainer = onTertiaryContainerDark,
-    tertiary = secondaryDark,
-    onTertiary = onSecondaryDark,
-    tertiaryContainer = secondaryContainerDark,
-    onTertiaryContainer = onSecondaryContainerDark,
+    secondary = secondaryDark,
+    onSecondary = onSecondaryDark,
+    secondaryContainer = secondaryContainerDark,
+    onSecondaryContainer = onSecondaryContainerDark,
+    tertiary = tertiaryDark,
+    onTertiary = onTertiaryDark,
+    tertiaryContainer = tertiaryContainerDark,
+    onTertiaryContainer = onTertiaryContainerDark,
     error = errorDark,
     onError = onErrorDark,
     errorContainer = errorContainerDark,
@@ -100,6 +102,29 @@ val unspecified_scheme = ColorFamily(
     Color.Unspecified, Color.Unspecified, Color.Unspecified, Color.Unspecified
 )
 
+/** The coloured area at the top of every screen. It is dark in both themes, so status bar icons are always light. */
+@Immutable
+data class FieldColors(
+    val background: Color,
+    val content: Color,
+    val muted: Color,
+    val chartPast: Color,
+    val chartNext: Color,
+)
+
+private val lightField = FieldColors(primaryLight, Color.White, Color(0xFFDBE7F6), Color(0xFF5C80AD), Color(0xFFA6BFDE))
+private val darkField = FieldColors(Color(0xFF1C3658), Color.White, Color(0xFFCFDEF2), Color(0xFF36567F), Color(0xFF7898C4))
+private val lightBusyField = FieldColors(Color(0xFFC4141C), Color.White, Color(0xFFFFE0DE), Color(0xFFD9565B), Color(0xFFF0A3A3))
+private val darkBusyField = FieldColors(Color(0xFF7A1216), Color.White, Color(0xFFFFE0DE), Color(0xFF9C4044), Color(0xFFCF8587))
+
+val LocalFieldColors = staticCompositionLocalOf { lightField }
+
+/** The same area while the queue is long. */
+val LocalBusyFieldColors = staticCompositionLocalOf { lightBusyField }
+
+private fun fieldFrom(background: Color, content: Color) =
+    FieldColors(background, content, content.copy(alpha = 0.85f), content.copy(alpha = 0.25f), content.copy(alpha = 0.55f))
+
 @Composable
 fun MenzaNSTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -116,10 +141,26 @@ fun MenzaNSTheme(
         else -> lightScheme
     }
 
+    val field = when {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            if (darkTheme) {
+                fieldFrom(colorScheme.primaryContainer, colorScheme.onPrimaryContainer)
+            } else {
+                fieldFrom(colorScheme.primary, colorScheme.onPrimary)
+            }
+        darkTheme -> darkField
+        else -> lightField
+    }
+
     MaterialTheme(
         colorScheme = colorScheme,
         typography = AppTypography,
         shapes = AppShapes,
-        content = content
-    )
+    ) {
+        CompositionLocalProvider(
+            LocalFieldColors provides field,
+            LocalBusyFieldColors provides if (darkTheme) darkBusyField else lightBusyField,
+            content = content,
+        )
+    }
 }

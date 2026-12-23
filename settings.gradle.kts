@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "MenzaNS"
-include(":app")
+include(":app", ":menzacard")

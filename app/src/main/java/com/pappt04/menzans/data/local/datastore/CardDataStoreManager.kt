@@ -5,6 +5,8 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.pappt04.menzans.models.CardPreferences
@@ -27,6 +29,13 @@ class CardDataStoreManager(
         val DATEOFBIRTH = stringPreferencesKey("DATEOFBIRTH")
         val ISSUED = stringPreferencesKey("ISSUED")
         val VALIDUNTIL = stringPreferencesKey("VALIDUNTIL")
+        val LASTREAD = longPreferencesKey("LASTREAD")
+        val XP = stringPreferencesKey("XP")
+        val LASTTRANSACTION = stringPreferencesKey("LASTTRANSACTION")
+        val LASTMEALS = stringPreferencesKey("LASTMEALS")
+        val LEFTTOBUY = stringPreferencesKey("LEFTTOBUY")
+        val NEXTMONTH = stringPreferencesKey("NEXTMONTH")
+        val EXPIREDMEALS = intPreferencesKey("EXPIREDMEALS")
     }
 
     suspend fun saveToDataStore(cardprefs: CardPreferences) {
@@ -41,6 +50,13 @@ class CardDataStoreManager(
             it[DATEOFBIRTH] = cardprefs.dateofbirth
             it[ISSUED] = cardprefs.issued
             it[VALIDUNTIL] = cardprefs.validuntil
+            it[LASTREAD] = cardprefs.lastread
+            it[XP] = cardprefs.xp
+            it[LASTTRANSACTION] = cardprefs.lasttransaction
+            it[LASTMEALS] = cardprefs.lastmeals
+            it[LEFTTOBUY] = cardprefs.lefttobuy
+            it[NEXTMONTH] = cardprefs.nextmonth
+            it[EXPIREDMEALS] = cardprefs.expiredmeals
         }
     }
 
@@ -59,6 +75,13 @@ class CardDataStoreManager(
                 dateofbirth = it[DATEOFBIRTH] ?: def,
                 issued = it[ISSUED] ?: def,
                 validuntil = it[VALIDUNTIL] ?: def,
+                lastread = it[LASTREAD] ?: 0,
+                xp = it[XP] ?: def,
+                lasttransaction = it[LASTTRANSACTION] ?: def,
+                lastmeals = it[LASTMEALS] ?: def,
+                lefttobuy = it[LEFTTOBUY] ?: def,
+                nextmonth = it[NEXTMONTH] ?: def,
+                expiredmeals = it[EXPIREDMEALS] ?: 0,
             )
         }
 

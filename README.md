@@ -25,7 +25,8 @@ MenzaNS is a mobile application for students at the University of Novi Sad (UNS)
 
 ## Installation
 
-[Google Play](https://play.google.com/store/apps/details?id=com.pappt04.menzans)
+[Download the APK](https://github.com/Pappt04/MenzaNS/releases/latest/download/MenzaNS.apk). The app is currently not on Google Play.
+
 ## Tech Stack
 
 **Client:** Kotlin, Jetpack Compose

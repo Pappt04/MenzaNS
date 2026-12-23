@@ -1,53 +1,75 @@
 package com.pappt04.menzans.repository
 
+import com.pappt04.menzans.data.local.datastore.SettingsDataStoreManager
+import com.pappt04.menzans.models.SavedUser
 import com.pappt04.menzans.models.UserResponse
 import com.pappt04.menzans.service.MenzaApiService
+import com.pappt04.menzans.service.RetrofitClient
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
-import org.junit.Before
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.Assert.assertEquals
 import org.junit.Test
-import org.mockito.Mock
-import org.mockito.MockitoAnnotations
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoInteractions
+import org.mockito.Mockito.verifyNoMoreInteractions
+import org.mockito.Mockito.`when`
+import retrofit2.Response
 
 class UserRepositoryTest {
+    private fun load(saved: SavedUser, answer: Response<UserResponse>, check: suspend (UserRepository, SettingsDataStoreManager, MenzaApiService) -> Unit) =
+        runTest {
+            RetrofitClient.userToken = ""
+            val store = mock(SettingsDataStoreManager::class.java)
+            val api = mock(MenzaApiService::class.java)
+            `when`(store.getUser()).thenReturn(flowOf(saved))
+            `when`(api.registerUser()).thenReturn(answer)
+            val repository = UserRepository(store, api)
+            repository.loadOrRegisterUser()
+            check(repository, store, api)
+        }
 
-    @Mock
-    private lateinit var apiService: MenzaApiService
+    private val new = Response.success(UserResponse("new", "new.sig"))
 
-    @Mock
-    private lateinit var userRepository: UserRepository
-
-    @Before
-    fun setUp() {
-        MockitoAnnotations.openMocks(this)
+    private fun verifyNothingSaved(store: SettingsDataStoreManager) {
+        verify(store).getUser()
+        verifyNoMoreInteractions(store)
     }
 
     @Test
-    fun testGetUserProfile_Success() = runTest {
-        // Arrange
-        val userId = "user123"
-        val mockUser = UserResponse(userID = userId)
-
-        // Act & Assert
-        // This is a placeholder for when UserRepository is properly implemented
-        assert(mockUser.userID == userId)
+    fun firstStartRegisters() = load(SavedUser(), new) { repository, store, _ ->
+        verify(store).saveUser(SavedUser("new", "new.sig"))
+        assertEquals("new", repository.getUserId())
+        assertEquals("new.sig", RetrofitClient.userToken)
+        assertEquals("new", repository.getContactId())
     }
 
     @Test
-    fun testGetUserBalance_ReturnsCorrectValue() = runTest {
-        // Arrange
-        val expectedBalance = 75.50
-
-        // Act & Assert
-        // This is a placeholder for when balance retrieval is implemented
-        assert(expectedBalance > 0)
+    fun savedUserIsKept() = load(SavedUser("me", "me.sig", "old"), new) { repository, store, api ->
+        verifyNoInteractions(api)
+        verifyNothingSaved(store)
+        assertEquals("me", repository.getUserId())
+        assertEquals("me.sig", RetrofitClient.userToken)
+        assertEquals("me / old", repository.getContactId())
     }
 
     @Test
-    fun testUpdateUserProfile_Success() = runTest {
-        // Arrange
-        val updatedName = "Jane Doe"
+    fun userWithoutTokenGetsANewIdAndKeepsTheOldOne() = load(SavedUser("old"), new) { repository, store, _ ->
+        verify(store).saveUser(SavedUser("new", "new.sig", "old"))
+        assertEquals("new", repository.getUserId())
+    }
 
-        // Act & Assert
-        assert(updatedName.isNotEmpty())
+    @Test
+    fun oldServerDoesNotReplaceTheId() = load(SavedUser("old"), Response.success(UserResponse("new"))) { repository, store, _ ->
+        verifyNothingSaved(store)
+        assertEquals("old", repository.getUserId())
+        assertEquals("", RetrofitClient.userToken)
+    }
+
+    @Test
+    fun failedRegistrationKeepsTheId() = load(SavedUser("old"), Response.error(500, "".toResponseBody())) { repository, store, _ ->
+        verifyNothingSaved(store)
+        assertEquals("old", repository.getUserId())
     }
 }

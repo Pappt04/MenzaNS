@@ -7,7 +7,7 @@ sealed class Screen(
 
     data object StatisticsScreen : Screen("StatisticsScreen")
 
-    data object InfoScreen : Screen("InfoScreen")
+    data object MenuScreen : Screen("MenuScreen")
 
     data object CardScreen : Screen("CardScreen")
 

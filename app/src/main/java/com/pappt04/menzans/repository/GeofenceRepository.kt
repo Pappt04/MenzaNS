@@ -21,11 +21,17 @@ class GeofenceRepository(
 
     fun getEnterTime(): String = prefs.getString("enter_time", "") ?: ""
 
+    // A geofence event can start the app's process, and then nothing has loaded the user yet.
+    private suspend fun loadedUserId(): String {
+        if (userRepository.getUserId().isEmpty()) userRepository.loadOrRegisterUser()
+        return userRepository.getUserId()
+    }
+
     suspend fun sendEnterEvent(
         date: String,
         time: String,
     ) {
-        val userId = userRepository.getUserId()
+        val userId = loadedUserId()
         if (userId.isEmpty() || date.isEmpty() || time.isEmpty()) return
 
         val eventData = EnterEventString(userId, date, time)
@@ -41,7 +47,7 @@ class GeofenceRepository(
         time: String,
         token: String,
     ) {
-        val userId = userRepository.getUserId()
+        val userId = loadedUserId()
         if (userId.isEmpty() || time.isEmpty() || token.isEmpty()) return
 
         val eventData = ExitEventString(userId, time, token)

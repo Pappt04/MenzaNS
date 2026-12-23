@@ -1,19 +1,18 @@
 package com.pappt04.menzans.data.consts
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.RestaurantMenu
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.automirrored.filled.ShowChart
-import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.outlined.RestaurantMenu
 import com.pappt04.menzans.R
 import com.pappt04.menzans.models.NavigationItem
 import com.pappt04.menzans.models.Uitext
+import com.pappt04.menzans.views.navigation.Screen
 
 object NavigationConstants {
     val navItems =
@@ -22,31 +21,25 @@ object NavigationConstants {
                 title = Uitext.StringResource(R.string.dashboard),
                 selectedIcon = Icons.Filled.Home,
                 unselectedIcon = Icons.Outlined.Home,
-                route = "DashboardScreen",
+                route = Screen.DashboardScreen.route,
+            ),
+            NavigationItem(
+                title = Uitext.StringResource(R.string.menu_description),
+                selectedIcon = Icons.Filled.RestaurantMenu,
+                unselectedIcon = Icons.Outlined.RestaurantMenu,
+                route = Screen.MenuScreen.route,
             ),
             NavigationItem(
                 title = Uitext.StringResource(R.string.statistics),
-                selectedIcon = Icons.AutoMirrored.Filled.ShowChart,
-                unselectedIcon = Icons.AutoMirrored.Outlined.ShowChart,
-                route = "StatisticsScreen",
-            ),
-            NavigationItem(
-                title = Uitext.StringResource(R.string.info),
-                selectedIcon = Icons.Filled.Info,
-                unselectedIcon = Icons.Outlined.Info,
-                route = "InfoScreen",
+                selectedIcon = Icons.Filled.BarChart,
+                unselectedIcon = Icons.Outlined.BarChart,
+                route = Screen.StatisticsScreen.route,
             ),
             NavigationItem(
                 title = Uitext.StringResource(R.string.card),
                 selectedIcon = Icons.Filled.CreditCard,
                 unselectedIcon = Icons.Outlined.CreditCard,
-                route = "CardScreen",
-            ),
-            NavigationItem(
-                title = Uitext.StringResource(R.string.settings),
-                selectedIcon = Icons.Filled.Settings,
-                unselectedIcon = Icons.Outlined.Settings,
-                route = "SettingsScreen",
+                route = Screen.CardScreen.route,
             ),
         )
 }

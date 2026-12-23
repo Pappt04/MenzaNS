@@ -8,9 +8,6 @@
     <string name="discard">Elfelejt</string>
     <string name="save">Elment</string>
     <string name="share">Megoszt</string>
-    <string name="international_student_identity_card_logo_description">Nemzetközi diák igazolványi kártya</string>
-    <string name="logo_off_european_youth_card_description">Európai Fiatalok Szövetségének logója</string>
-    <string name="coat_of_arms_of_serbia_description">Szerbia címere</string>
     <string name="surname">Vezetéknév</string>
     <string name="name">Keresztnév</string>
     <string name="studies_at">Itt tanul</string>
@@ -26,7 +23,6 @@
     <string name="balance">Összeg</string>
     <string name="file_successfully_saved">File sikeresen elmentve</string>
     <string name="ok">OK</string>
-    <string name="remaining">Maradt</string>
     <string name="monday">H</string>
     <string name="tuesday">K</string>
     <string name="wednesday">SZ</string>
@@ -34,9 +30,6 @@
     <string name="friday">P</string>
     <string name="saturday">SZ</string>
     <string name="sunday">V</string>
-    <string name="subtract">Levon</string>
-    <string name="consume">Elfogyaszt</string>
-    <string name="add">Hozzáad</string>
     <string name="record_your_consumed_meals_notification">Jegyezd az elfogyasztott zsetonod</string>
     <string name="we_think_you_were_at_menza_from_to_notification">Menzán voltál %1$s és %2$s között</string>
     <string name="no">Nem</string>
@@ -44,9 +37,8 @@
     <string name="twice">Igen, kétszer is</string>
     <string name="we_automatically_deducted_one_meal_token_for_you_notification">Automatikusan levontunk egy zsetont a számládról</string>
     <string name="we_think_you_were_at_menza_for_there_is_a_big_chance_you_ate_notification">Úgy gondoljuk a Menzán voltál %1$s percet és ettél %2$s</string>
-    <string name="request_permission">Hozzáférés a %1$s engedélyhez</string>
     <string name="menu_description">Menü</string>
-    <string name="links">Linkek</string>
+    <string name="links">Hasznos linkek</string>
     <string name="language">Magyar</string>
     <string name="card">Kártya</string>
     <string name="statistics">Statisztika</string>
@@ -79,13 +71,9 @@
     <string name="reminder_that_you_only_have_tokens_on_your_card">Emlékeztető, hogy csak %1$s %2$s zsetonod van a kártyádon</string>
     <string name="welcome_message">Az Ön minden az egyben zsetonkezelési megoldása. Kövesse nyomon a token egyenlegét könnyedén, és kapjon értesítést, ha kifogy. Élvezze a nyugalmat, tudva, hogy a zsetonjait mindig elszámolják. Engedje, hogy a MenzaNS leegyszerűsítse diákéletét. Nézze meg a beállításokat a szükséges engedélyekhez!</string>
     <string name="welcome_title">Üdvözöljük a MenzaNS-ben!</string>
-    <string name="your_monthly_token_usage">Ön havi zseton használata</string>
-    <string name="your_weekly_token_usage">Ön heti zseton használata</string>
-    <string name="predicted_spending">Jósolt költségek</string>
     <string name="collected_data_from_current_month">Gyűjtött adatok az aktuális hónapból</string>
-    <string name="dashboard">Műszerfal</string>
+    <string name="dashboard">Főoldal</string>
     <string name="add_meal">Adj étkezést hozzá</string>
-    <string name="clear_month_filter">Szűrő törlése</string>
     <string name="wait_time">Várakozási idő</string>
     <string name="no_data">Nincs adat</string>
     <string name="add_meal_to_statistics">Adj étkezést a statistikához</string>
@@ -96,10 +84,9 @@
     <string name="explanation_COARSE_LOCATION">Hozzávetőleges helymeghatározást arra használjuk, hogy megmondjuk, valószínűleg elmész-e a kantinba enni</string>
     <string name="explanation_FINE_LOCATION">Pontos helymeghatározást használunk annak megállapítására, hogy a kantinban tartózkodik-e vagy sem</string>
     <string name="time_of_day_hours">Napszak[óra]</string>
-    <string name="metric_peak">Csúcs</string>
     <string name="self_financing">Önköltséges</string>
     <string name="budget">Államilag támogatott</string>
-    <string name="use_materialyou_theme">MaterialYou színskála</string>
+    <string name="use_materialyou_theme">A telefon színei</string>
     <string name="not_enough_funds">Nincs elég pénzed</string>
     <string name="wait_time_min">Várakozási idő[min]</string>
     <string name="precision">Pontosság: %1$.2f %%</string>
@@ -109,18 +96,13 @@
     <string name="developer_contact">Developer Contact</string>
     <string name="google_play">Google Play</string>
     <string name="token_warning">Zseton emlékeztető</string>
-    <string name="token_warning_breakfast">Reggeli zseton figyelmeztetés</string>
-    <string name="token_warning_lunch">Ebéd zseton figyelmeztetés</string>
-    <string name="token_warning_dinner">Vacsora zseton figyelmeztetés</string>
     <string name="settings_section_appearance">Megjelenés</string>
     <string name="settings_section_price_tokens">Ár és zseton</string>
     <string name="settings_section_detection">Észlelés</string>
     <string name="settings_section_permissions">Engedélyek</string>
-    <string name="enable_auto_detection">Automatikus észlelés</string>
-    <string name="eating_speed_threshold">Észlelési küszöb</string>
-    <string name="auto_deduct_token">Zseton automatikus levonása</string>
-    <string name="geofence_radius">Geokerítés sugara</string>
-    <string name="geofence_radius_desc">A geokerítés észlelési sugara méterben</string>
+    <string name="enable_auto_detection">Látogatások észlelése</string>
+    <string name="auto_deduct_token">Jegyek automatikus felhasználása</string>
+    <string name="geofence_radius">Észlelési sugár</string>
     <string name="m_unit" translatable="false">m</string>
     <string name="request">Engedély</string>
     <string name="approximate_location">Hozzávetőleges helymeghatározás</string>
@@ -145,14 +127,10 @@
     <string name="onboarding_skip">Átugrás</string>
     <string name="onboarding_skip_setup">Átugrás</string>
     <string name="onboarding_required_for_full">Szükséges a teljes funkcionalításhoz</string>
-    <string name="report_wait_time">Várakozási idő bejelentése</string>
     <string name="wait_time_minutes">Várakozási időd (perc)</string>
-    <string name="wait_time_minutes_optional">Várakozási időd (perc, nem kötelező)</string>
-    <string name="queue_size_optional">Emberek száma a sorban (nem kötelező)</string>
     <string name="submit">Küldés</string>
     <string name="wait_time_submitted">Várakozási idő elküldve, köszönjük!</string>
     <string name="wait_time_submit_failed">Küldés sikertelen, kérjük próbáld újra</string>
-    <string name="wait_time_unavailable">Nem elérhető — húzd le a frissítéshez</string>
 
     <!-- Menu error states -->
     <string name="menu_error_timeout">A kérés időtúllépett — kérjük próbáld újra</string>
@@ -161,27 +139,86 @@
 
     <!-- Menu / meal strings -->
     <string name="menu_loading">Menü betöltése…</string>
-    <string name="menu_unavailable">A menü nem elérhető</string>
     <string name="next_meal">Következő: %1$s</string>
-    <string name="collapse">Összecsuk</string>
-    <string name="expand">Kibont</string>
     <string name="no_meal_data">Nincs adat ehhez az étkezéshez</string>
-    <string name="tap_to_adjust">Érintsd a módosításhoz</string>
-    <string name="trend_downward">Csökkenő tendencia</string>
-    <string name="trend_upward">Növekvő tendencia</string>
     <string name="min_unit" translatable="false">perc</string>
-    <string name="today">ma</string>
     <string name="now_badge">Most</string>
-    <string name="menu_load_error">Hiba a menü betöltésekor</string>
     <string name="menu_day_unavailable">Ezen a napon nincs menü</string>
-    <string name="eating_threshold_desc">Az evési sebesség küszöbértéke percben</string>
+    <string name="eating_threshold_desc">Étkezésnek számító legrövidebb látogatás</string>
     <string name="token_limit_desc">Zseton figyelmeztetési küszöb</string>
-    <string name="settings_section_notifications">Értesítések</string>
-    <string name="summary_rsd_spent">Elköltött</string>
-    <string name="notify_threshold_breakfast">Reggeli foglaltság küszöb</string>
-    <string name="notify_threshold_lunch">Ebéd foglaltság küszöb</string>
-    <string name="notify_threshold_dinner">Vacsora foglaltság küszöb</string>
-    <string name="busyness_forecast">Sűrűségi előrejelzés</string>
-    <string name="metric_now">Most</string>
-    <string name="summary_tokens_used">Elhasznált zsetonok</string>
+
+    <!-- Student card scan -->
+    <string name="card_scan_done">Kártya beolvasva. A jegyek és az egyenleg frissült.</string>
+    <string name="card_scan_moved">A kártya túl korán elmozdult. Tartsd mozdulatlanul, és próbáld újra.</string>
+    <string name="card_scan_unknown">Ez nem diákmenza-kártya.</string>
+
+    <!-- Queue redesign -->
+    <string name="queue_short">Rövid sor</string>
+    <string name="queue_medium">Közepes sor</string>
+    <string name="queue_long">Hosszú sor</string>
+    <string name="queue_usually_busy">Ilyenkor zsúfolt</string>
+    <string name="no_live_wait">Nincs élő adat</string>
+    <string name="opens_at">Nyitás</string>
+    <string name="min_wait">perc várakozás</string>
+    <string name="report_wait">Sor jelentése</string>
+    <string name="report_wait_hint">Töltsd ki az egyiket vagy mindkettőt</string>
+    <string name="queue_size">Sorban állók száma</string>
+    <string name="meal_until">%1$s %2$s-ig</string>
+    <string name="trend_shorter">A sor rövidül.</string>
+    <string name="trend_longer">A sor nő.</string>
+    <string name="quiet_from">Nyugodt ettől: %1$s.</string>
+    <string name="forecast_from">Átlagos hét, nem élő adat. Előrejelzés: %1$s</string>
+    <string name="busiest_at">Előrejelzés: legzsúfoltabb ekkor: %1$s</string>
+    <string name="use_token_breakfast">Reggelijegy felhasználása</string>
+    <string name="use_token_lunch">Ebédjegy felhasználása</string>
+    <string name="use_token_dinner">Vacsorajegy felhasználása</string>
+    <string name="tokens_breakfast">Reggelijegyek</string>
+    <string name="tokens_lunch">Ebédjegyek</string>
+    <string name="tokens_dinner">Vacsorajegyek</string>
+    <string name="token_hours_price">%1$s–%2$s, %3$d RSD/db</string>
+    <string name="token_return">Visszaváltás, +%1$d RSD</string>
+    <string name="token_buy">Vásárlás, −%1$d RSD</string>
+    <string name="token_used">Jegy felhasználva</string>
+    <string name="on_the_menu">A menün</string>
+    <string name="close">Bezárás</string>
+    <string name="done">Kész</string>
+    <string name="your_card">A kártyád</string>
+    <string name="hold_card">Érintsd a kártyát a telefonhoz</string>
+    <string name="hold_card_hint">Frissíti a jegyeket és az egyenleget</string>
+    <string name="last_read">Utolsó olvasás: %1$s</string>
+    <string name="nfc_off">Az NFC ki van kapcsolva</string>
+    <string name="nfc_off_hint">Koppints a bekapcsoláshoz</string>
+    <string name="edit_details">Adatok szerkesztése</string>
+    <string name="meals">étkezés</string>
+    <string name="rsd_spent">%1$s RSD elköltve</string>
+    <string name="meals_by_week">Étkezések hetente</string>
+    <string name="no_meals">Nincs étkezés ebben a hónapban</string>
+    <string name="remove_meal">Étkezés törlése</string>
+    <string name="prices">Árak</string>
+    <string name="warn_low_tokens">Figyelmeztetés kevés jegynél</string>
+    <string name="tokens_left">%1$s db</string>
+    <string name="busy_above">Zsúfolt efölött</string>
+    <string name="busy_above_hint">A főoldal piros lesz, ha az előrejelzés ezt túllépi</string>
+    <string name="detection_details">Észlelési zóna és idő</string>
+    <string name="settings_section_more">Egyéb</string>
+    <string name="faculty_sites">Karok honlapjai</string>
+    <string name="delete_my_data">Adataim törlése</string>
+    <string name="last_transaction">Utolsó tranzakció</string>
+    <string name="purchase">Vásárlás vagy feltöltés</string>
+    <string name="menza_xp">Menza XP</string>
+    <string name="left_to_buy">Még vásárolható</string>
+    <string name="for_next_month">Következő hónapra</string>
+    <string name="card_expires_today">A kártya ma lejár</string>
+    <plurals name="card_expired">
+        <item quantity="one">A kártya %d napja lejárt</item>
+        <item quantity="other">A kártya %d napja lejárt</item>
+    </plurals>
+    <plurals name="card_expires_in">
+        <item quantity="one">A kártya %d nap múlva lejár</item>
+        <item quantity="other">A kártya %d nap múlva lejár</item>
+    </plurals>
+    <plurals name="meals_expired">
+        <item quantity="one">%d fel nem használt étkezés lejárt</item>
+        <item quantity="other">%d fel nem használt étkezés lejárt</item>
+    </plurals>
 </resources>

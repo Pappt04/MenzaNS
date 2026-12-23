@@ -14,7 +14,7 @@ import java.util.TimeZone
 // for users whose device is set to a different timezone.
 private val BELGRADE_TZ = TimeZone.getTimeZone("Europe/Belgrade")
 
-private fun nowMinutesBelgrade(): Int {
+internal fun nowMinutesBelgrade(): Int {
     val cal = Calendar.getInstance(BELGRADE_TZ)
     return cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
 }

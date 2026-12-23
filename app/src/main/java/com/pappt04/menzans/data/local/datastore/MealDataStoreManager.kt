@@ -26,23 +26,32 @@ class MealDataStoreManager(
 
     suspend fun saveToDataStore(mealprefs: MealPreferences) {
         Log.d("MEAL_DATASTORE_MANAGER", "Successfully saved to Datastore")
+        update { mealprefs }
+    }
+
+    /** Reads and writes in one transaction, so quick taps cannot overwrite each other. */
+    suspend fun update(transform: (MealPreferences) -> MealPreferences) {
         context.mealpreferenceDataStore.edit {
-            it[BREAKFAST] = mealprefs.breakfast
-            it[LUNCH] = mealprefs.lunch
-            it[DINNER] = mealprefs.dinner
-            it[BALANCE] = mealprefs.balance
+            val updated = transform(it.toMealPreferences())
+            it[BREAKFAST] = updated.breakfast
+            it[LUNCH] = updated.lunch
+            it[DINNER] = updated.dinner
+            it[BALANCE] = updated.balance
         }
     }
+
+    private fun Preferences.toMealPreferences() =
+        MealPreferences(
+            breakfast = this[BREAKFAST] ?: 0,
+            lunch = this[LUNCH] ?: 0,
+            dinner = this[DINNER] ?: 0,
+            balance = this[BALANCE] ?: 0,
+        )
 
     fun getFromDataStore() =
         context.mealpreferenceDataStore.data.map {
             Log.d("MEAL_DATASTORE_MANAGER", "Successfully loaded from Datastore")
-            MealPreferences(
-                breakfast = it[BREAKFAST] ?: 0,
-                lunch = it[LUNCH] ?: 0,
-                dinner = it[DINNER] ?: 0,
-                balance = it[BALANCE] ?: 0,
-            )
+            it.toMealPreferences()
         }
 
     /**

@@ -12,13 +12,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
@@ -61,7 +63,7 @@ import com.pappt04.menzans.R
 import com.pappt04.menzans.data.consts.GeofenceConstants
 import com.pappt04.menzans.data.consts.PermissionData
 import com.pappt04.menzans.geolocation.GeofenceManager
-import com.pappt04.menzans.ui.theme.megatitleFont
+import com.pappt04.menzans.ui.theme.LocalFieldColors
 import com.pappt04.menzans.views.common.AnimatedAppearance
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -94,7 +96,6 @@ private fun permissionIcon(permission: String): ImageVector =
 @Composable
 fun WelcomeScreen(
     onCompleted: () -> Unit,
-    innerpadding: PaddingValues,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -121,12 +122,12 @@ fun WelcomeScreen(
         modifier =
             Modifier
                 .fillMaxSize()
-                .padding(innerpadding),
+                .background(LocalFieldColors.current.background),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         HorizontalPager(
             state = pagerState,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).statusBarsPadding(),
         ) { page ->
             when {
                 page == 0 -> {
@@ -148,7 +149,15 @@ fun WelcomeScreen(
             }
         }
 
-        Spacer(Modifier.height(20.dp))
+        Surface(
+            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+            color = MaterialTheme.colorScheme.surface,
+        ) {
+        Column(
+            Modifier.fillMaxWidth().navigationBarsPadding(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+        Spacer(Modifier.height(24.dp))
         PageDots(currentPage = pagerState.currentPage, totalPages = totalPageCount)
         Spacer(Modifier.height(24.dp))
 
@@ -208,6 +217,8 @@ fun WelcomeScreen(
         }
 
         Spacer(Modifier.height(24.dp))
+        }
+        }
     }
 }
 
@@ -251,10 +262,9 @@ private fun OnboardingHeroPage() {
             Text(
                 text = stringResource(R.string.welcome_title),
                 style = MaterialTheme.typography.displaySmall,
-                fontFamily = megatitleFont,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.primary,
+                color = LocalFieldColors.current.content,
             )
         }
 
@@ -268,7 +278,7 @@ private fun OnboardingHeroPage() {
                 text = stringResource(R.string.onboarding_tagline),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = LocalFieldColors.current.muted,
             )
         }
     }
@@ -320,7 +330,7 @@ private fun OnboardingFeaturePage(
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = LocalFieldColors.current.content,
             )
         }
 
@@ -334,7 +344,7 @@ private fun OnboardingFeaturePage(
                 text = body,
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = LocalFieldColors.current.muted,
             )
         }
     }
@@ -364,7 +374,7 @@ private fun OnboardingPermissionsPage() {
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = LocalFieldColors.current.content,
             )
         }
 
@@ -378,7 +388,7 @@ private fun OnboardingPermissionsPage() {
                 text = stringResource(R.string.onboarding_permissions_body),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = LocalFieldColors.current.muted,
             )
         }
 
@@ -413,7 +423,7 @@ private fun PermissionRow(
         modifier = Modifier.fillMaxWidth(),
         colors =
             CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                containerColor = MaterialTheme.colorScheme.surface,
             ),
     ) {
         Row(

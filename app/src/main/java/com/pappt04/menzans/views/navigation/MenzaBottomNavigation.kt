@@ -1,54 +1,36 @@
 package com.pappt04.menzans.views.navigation
 
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import com.pappt04.menzans.data.consts.NavigationConstants
-import com.pappt04.menzans.views.common.AutoResizedText
 
 @Composable
-fun MenzaBottomNavigation(navController: NavHostController) {
+fun MenzaBottomNavigation(navController: NavHostController, currentRoute: String?) {
     val context = LocalContext.current
 
-    val selectedNavigationIndex = remember { mutableIntStateOf(0) }
-
-    NavigationBar {
-        NavigationConstants.navItems.forEachIndexed { index, item ->
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
+        NavigationConstants.navItems.forEach { item ->
+            val selected = item.route == currentRoute
             NavigationBarItem(
-                selected = selectedNavigationIndex.intValue == index,
+                selected = selected,
                 onClick = {
-                    selectedNavigationIndex.intValue = index
                     navController.navigate(item.route) {
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                         launchSingleTop = true
                         restoreState = true
                     }
                 },
-                icon = {
-                    when (selectedNavigationIndex.intValue == index) {
-                        true -> {
-                            Icon(
-                                imageVector = item.selectedIcon,
-                                contentDescription = item.route,
-                            )
-                        }
-
-                        else -> {
-                            Icon(
-                                imageVector = item.unselectedIcon,
-                                contentDescription = item.route,
-                            )
-                        }
-                    }
-                },
-                label = {
-                    AutoResizedText(item.title.asString(context))
-                },
-                alwaysShowLabel = false,
+                icon = { Icon(if (selected) item.selectedIcon else item.unselectedIcon, contentDescription = null) },
+                label = { Text(item.title.asString(context), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }

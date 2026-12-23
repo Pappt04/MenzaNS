@@ -8,9 +8,6 @@
     <string name="discard">Discard</string>
     <string name="save">Save</string>
     <string name="share">Share</string>
-    <string name="international_student_identity_card_logo_description">International Student Identity card logo</string>
-    <string name="logo_off_european_youth_card_description">Logo off European Youth Card</string>
-    <string name="coat_of_arms_of_serbia_description">Coat of arms of Serbia</string>
     <string name="surname">Surname</string>
     <string name="name">Name</string>
     <string name="studies_at">Studies at</string>
@@ -26,7 +23,6 @@
     <string name="balance">Balance</string>
     <string name="file_successfully_saved">File successfully saved</string>
     <string name="ok">OK</string>
-    <string name="remaining">Remaining</string>
     <string name="monday">M</string>
     <string name="tuesday">T</string>
     <string name="wednesday">W</string>
@@ -34,24 +30,20 @@
     <string name="friday">F</string>
     <string name="saturday">S</string>
     <string name="sunday">S</string>
-    <string name="subtract">Subtract</string>
-    <string name="consume">Consume</string>
-    <string name="add">Add</string>
     <string name="record_your_consumed_meals_notification">Record your consumed meals</string>
     <string name="we_think_you_were_at_menza_from_to_notification">Were you at Menza from %1$s to %2$s</string>
     <string name="no">NO</string>
     <string name="yes">YES</string>
     <string name="twice">YES, TWICE</string>
     <string name="we_automatically_deducted_one_meal_token_for_you_notification">Automatically deducted one meal token for you</string>
-    <string name="request_permission">Access to %1$s permission</string>
     <string name="menu_description">Menu</string>
-    <string name="links">Links</string>
+    <string name="links">Useful links</string>
     <string name="language">English</string>
     <string name="en" translatable="false">English</string>
     <string name="hu" translatable="false">Magyar</string>
     <string name="sr" translatable="false">Srpski</string>
     <string name="card">Card</string>
-    <string name="statistics">Statistics</string>
+    <string name="statistics">Stats</string>
     <string name="edit">Edit</string>
     <string name="info">Info</string>
     <string name="settings">Settings</string>
@@ -81,14 +73,10 @@
     <string name="reminder_that_you_only_have_tokens_on_your_card">Reminder that you only have %1$s %2$s tokens on your card</string>
     <string name="welcome_message">"Your all-in-one token management solution. Track your token balance effortlessly and receive notifications when you're running low. Enjoy peace of mind knowing your tokens are always accounted for. Let MenzaNS simplify your student life. Check out the settings for required permissions! "</string>
     <string name="welcome_title">"Welcome to MenzaNS! "</string>
-    <string name="your_monthly_token_usage">Your monthly token usage</string>
-    <string name="your_weekly_token_usage">Your weekly token usage</string>
-    <string name="predicted_spending">Predicted spending</string>
     <string name="collected_data_from_current_month">Collected data from current month</string>
-    <string name="dashboard">Dashboard</string>
+    <string name="dashboard">Home</string>
     <string name="add_meal">Add meal</string>
     <string name="add_meal_to_statistics">Add meal to statistics</string>
-    <string name="clear_month_filter">Clear filter</string>
     <string name="time_of_enter">Time of enter</string>
     <string name="time_of_exit">Time of exit</string>
     <string name="wait_time">Estimated Wait Time</string>
@@ -100,14 +88,11 @@
     <string name="not_enough_funds">Not enough funds</string>
     <string name="wait_time_min">Wait time[min]</string>
     <string name="time_of_day_hours">Time of Day[hours]</string>
-    <string name="busyness_forecast">Busyness Forecast</string>
-    <string name="metric_now">Now</string>
-    <string name="metric_peak">Peak</string>
     <string name="self_financing">Self Financing</string>
     <string name="budget">Budget</string>
-    <string name="use_materialyou_theme">MaterialYou theme</string>
+    <string name="use_materialyou_theme">Match phone colours</string>
     <string name="precision">Precision: %1$.2f %%</string>
-    <string name="rsd" translatable="false">rsd</string>
+    <string name="rsd" translatable="false">RSD</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="data_disclosure">Data Disclosure</string>
     <string name="open_source_code">Open Source Code</string>
@@ -115,18 +100,13 @@
     <string name="google_play">Google Play</string>
     <string name="we_think_you_were_at_menza_for_there_is_a_big_chance_you_ate_notification">We think you were at Menza for %1$s minutes there is a big chance you ate %2$s</string>
     <string name="token_warning">Token Warning</string>
-    <string name="token_warning_breakfast">Breakfast token warning</string>
-    <string name="token_warning_lunch">Lunch token warning</string>
-    <string name="token_warning_dinner">Dinner token warning</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_section_price_tokens">Price &amp; Tokens</string>
     <string name="settings_section_detection">Detection</string>
     <string name="settings_section_permissions">Permissions</string>
-    <string name="enable_auto_detection">Auto Detection</string>
-    <string name="eating_speed_threshold">Detection Threshold</string>
-    <string name="auto_deduct_token">Auto Deduct Token</string>
-    <string name="geofence_radius">Geofence Radius</string>
-    <string name="geofence_radius_desc">Geofence detection radius in meters</string>
+    <string name="enable_auto_detection">Detect visits</string>
+    <string name="auto_deduct_token">Use tokens automatically</string>
+    <string name="geofence_radius">Detection radius</string>
     <string name="m_unit" translatable="false">m</string>
     <string name="request">Request</string>
     <string name="approximate_location">Approximate location</string>
@@ -153,14 +133,10 @@
     <string name="onboarding_skip">Skip for now</string>
     <string name="onboarding_skip_setup">Skip setup</string>
     <string name="onboarding_required_for_full">Required for full functionality</string>
-    <string name="report_wait_time">Report Wait Time</string>
     <string name="wait_time_minutes">Your wait time (min)</string>
-    <string name="wait_time_minutes_optional">Your wait time (min, optional)</string>
-    <string name="queue_size_optional">People in queue (optional)</string>
     <string name="submit">Submit</string>
     <string name="wait_time_submitted">Wait time submitted, thank you!</string>
     <string name="wait_time_submit_failed">Failed to submit, please try again</string>
-    <string name="wait_time_unavailable">Unavailable — pull to refresh</string>
 
     <!-- Menu error states -->
     <string name="menu_error_timeout">Request timed out — please try again</string>
@@ -169,25 +145,86 @@
 
     <!-- Menu / meal strings -->
     <string name="menu_loading">Loading menu…</string>
-    <string name="menu_unavailable">Menu not available</string>
     <string name="next_meal">Next: %1$s</string>
-    <string name="collapse">Collapse</string>
-    <string name="expand">Expand</string>
     <string name="no_meal_data">No data for this meal</string>
-    <string name="tap_to_adjust">Tap to adjust</string>
-    <string name="trend_downward">Downward trend</string>
-    <string name="trend_upward">Upward trend</string>
     <string name="min_unit">min</string>
-    <string name="today">today</string>
     <string name="now_badge">Now</string>
-    <string name="menu_load_error">Error loading menu</string>
     <string name="menu_day_unavailable">Menu not available for this day</string>
-    <string name="eating_threshold_desc">Eating speed threshold in minutes</string>
+    <string name="eating_threshold_desc">Shortest visit that counts as a meal</string>
     <string name="token_limit_desc">Token warning threshold</string>
-    <string name="settings_section_notifications">Notifications</string>
-    <string name="summary_tokens_used">tokens used</string>
-    <string name="summary_rsd_spent">spent</string>
-    <string name="notify_threshold_breakfast">Breakfast busyness threshold</string>
-    <string name="notify_threshold_lunch">Lunch busyness threshold</string>
-    <string name="notify_threshold_dinner">Dinner busyness threshold</string>
+
+    <!-- Student card scan -->
+    <string name="card_scan_done">Card read. Tokens and balance updated.</string>
+    <string name="card_scan_moved">Card moved too soon. Hold it still and try again.</string>
+    <string name="card_scan_unknown">This is not a student canteen card.</string>
+
+    <!-- Queue redesign -->
+    <string name="queue_short">Short queue</string>
+    <string name="queue_medium">Medium queue</string>
+    <string name="queue_long">Long queue</string>
+    <string name="queue_usually_busy">Usually busy now</string>
+    <string name="no_live_wait">No live wait time</string>
+    <string name="opens_at">Opens at</string>
+    <string name="min_wait">min wait</string>
+    <string name="report_wait">Report wait</string>
+    <string name="report_wait_hint">Fill in one or both</string>
+    <string name="queue_size">People in the queue</string>
+    <string name="meal_until">%1$s until %2$s</string>
+    <string name="trend_shorter">Getting shorter.</string>
+    <string name="trend_longer">Getting longer.</string>
+    <string name="quiet_from">Quiet from %1$s.</string>
+    <string name="forecast_from">Typical week, not live. Forecast from %1$s.</string>
+    <string name="busiest_at">Forecast: busiest at %1$s</string>
+    <string name="use_token_breakfast">Use a breakfast token</string>
+    <string name="use_token_lunch">Use a lunch token</string>
+    <string name="use_token_dinner">Use a dinner token</string>
+    <string name="tokens_breakfast">Breakfast tokens</string>
+    <string name="tokens_lunch">Lunch tokens</string>
+    <string name="tokens_dinner">Dinner tokens</string>
+    <string name="token_hours_price">%1$s–%2$s, %3$d RSD each</string>
+    <string name="token_return">Return, +%1$d RSD</string>
+    <string name="token_buy">Buy, −%1$d RSD</string>
+    <string name="token_used">Token used</string>
+    <string name="on_the_menu">On the menu</string>
+    <string name="close">Close</string>
+    <string name="done">Done</string>
+    <string name="your_card">Your card</string>
+    <string name="hold_card">Hold card to phone</string>
+    <string name="hold_card_hint">Updates tokens and balance</string>
+    <string name="last_read">Last read %1$s</string>
+    <string name="nfc_off">NFC is off</string>
+    <string name="nfc_off_hint">Tap to turn it on</string>
+    <string name="edit_details">Edit details</string>
+    <string name="meals">meals</string>
+    <string name="rsd_spent">%1$s RSD spent</string>
+    <string name="meals_by_week">Meals by week</string>
+    <string name="no_meals">No meals this month</string>
+    <string name="remove_meal">Remove meal</string>
+    <string name="prices">Prices</string>
+    <string name="warn_low_tokens">Warn when tokens run low</string>
+    <string name="tokens_left">%1$s left</string>
+    <string name="busy_above">Busy above</string>
+    <string name="busy_above_hint">Home turns red when the forecast passes this</string>
+    <string name="detection_details">Detection area and timing</string>
+    <string name="settings_section_more">More</string>
+    <string name="faculty_sites">Faculty websites</string>
+    <string name="delete_my_data">Delete my data</string>
+    <string name="last_transaction">Last transaction</string>
+    <string name="purchase">Purchase or top-up</string>
+    <string name="menza_xp">Menza XP</string>
+    <string name="left_to_buy">Left to buy</string>
+    <string name="for_next_month">For next month</string>
+    <string name="card_expires_today">Card expires today</string>
+    <plurals name="card_expired">
+        <item quantity="one">Card expired %d day ago</item>
+        <item quantity="other">Card expired %d days ago</item>
+    </plurals>
+    <plurals name="card_expires_in">
+        <item quantity="one">Card expires in %d day</item>
+        <item quantity="other">Card expires in %d days</item>
+    </plurals>
+    <plurals name="meals_expired">
+        <item quantity="one">%d unused meal has expired</item>
+        <item quantity="other">%d unused meals have expired</item>
+    </plurals>
 </resources>

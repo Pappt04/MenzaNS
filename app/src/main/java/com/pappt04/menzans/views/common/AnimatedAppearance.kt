@@ -27,7 +27,7 @@ fun AnimatedAppearance(
     var isVisible by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(delay) {
-        delay(delay)
+        if (delay > 0.milliseconds) delay(delay)
         isVisible = true
     }
 

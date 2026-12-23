@@ -84,6 +84,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":menzacard"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -91,6 +92,8 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
+    // Compose pulls in 1.0.1, whose native library is not aligned for 16 KB pages.
+    constraints { implementation(libs.androidx.graphics.path) }
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.navigation.compose)
     implementation(libs.androidx.material3)
@@ -102,9 +105,6 @@ dependencies {
     implementation(libs.play.services.location)
     implementation(libs.androidx.appcompat)
     implementation(libs.play.services.maps)
-
-    implementation(libs.compose)
-
 
     // Retrofit
     implementation (libs.retrofit)
@@ -124,11 +124,6 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
 
-    // For `compose`. Creates a `ChartStyle` based on an M3 Material Theme.
-    implementation(libs.compose.m3)
-
-    // Houses the core logic for charts and other elements. Included in all other modules.
-    implementation(libs.core)
     implementation(libs.material)
 
     implementation(platform(libs.androidx.compose.bom))

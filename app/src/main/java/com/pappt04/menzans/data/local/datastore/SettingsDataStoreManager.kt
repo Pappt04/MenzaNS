@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.pappt04.menzans.models.SavedUser
 import com.pappt04.menzans.models.SettingsPreferences
 import kotlinx.coroutines.flow.map
 
@@ -37,6 +38,8 @@ class SettingsDataStoreManager(
         val LUNCH_NOTIFY_THRESHOLD = intPreferencesKey("LUNCH_NOTIFY_THRESHOLD")
         val DINNER_NOTIFY_THRESHOLD = intPreferencesKey("DINNER_NOTIFY_THRESHOLD")
         val GEOFENCE_RADIUS = floatPreferencesKey("GEOFENCE_RADIUS")
+        val USER_TOKEN = stringPreferencesKey("USER_TOKEN")
+        val PREVIOUS_USERID = stringPreferencesKey("PREVIOUS_USERID")
     }
 
     suspend fun saveToDataStore(settingsData: SettingsPreferences) {
@@ -58,6 +61,20 @@ class SettingsDataStoreManager(
             it[LUNCH_NOTIFY_THRESHOLD] = settingsData.lunchNotifyThreshold
             it[DINNER_NOTIFY_THRESHOLD] = settingsData.dinnerNotifyThreshold
             it[GEOFENCE_RADIUS] = settingsData.geofenceRadius
+        }
+    }
+
+    /** Kept apart from the settings, so saving those can never lose it. */
+    fun getUser() =
+        context.settingspreferenceDataStore.data.map {
+            SavedUser(it[USERID] ?: "", it[USER_TOKEN] ?: "", it[PREVIOUS_USERID] ?: "")
+        }
+
+    suspend fun saveUser(user: SavedUser) {
+        context.settingspreferenceDataStore.edit {
+            it[USERID] = user.id
+            it[USER_TOKEN] = user.token
+            it[PREVIOUS_USERID] = user.previousId
         }
     }
 

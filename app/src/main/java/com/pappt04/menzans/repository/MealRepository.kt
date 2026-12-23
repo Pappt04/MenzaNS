@@ -13,6 +13,9 @@ class MealRepository(
         mealDataStoreManager.saveToDataStore(prefs)
     }
 
+    suspend fun updateMealCounts(transform: (MealPreferences) -> MealPreferences) =
+        mealDataStoreManager.update(transform)
+
     suspend fun decrementMealCount(mealIndex: Int): Int =
         mealDataStoreManager.decrementMealCount(mealIndex)
 

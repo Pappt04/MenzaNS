@@ -2,16 +2,25 @@ package com.pappt04.menzans.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pappt04.menzacard.CardScan
+import com.pappt04.menzacard.MenzaCardReader
 import com.pappt04.menzans.models.MealPreferences
 import com.pappt04.menzans.models.SettingsPreferences
+import com.pappt04.menzans.models.updatedFrom
+import com.pappt04.menzans.repository.CardRepository
 import com.pappt04.menzans.repository.MealRepository
 import com.pappt04.menzans.repository.SettingsRepository
 import com.pappt04.menzans.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
+import st.misa.menzomat.card.domain.model.NfcStatus
 
 data class MainUiState(
     val isLoaded: Boolean = false,
@@ -22,6 +31,7 @@ data class MainUiState(
     val lunchTokenWarning: Int = 2,
     val dinnerTokenWarning: Int = 2,
     val userId: String = "",
+    val contactId: String = "",
     val isFirstWelcome: Boolean = true,
     val savedMeals: List<Int> = listOf(0, 0, 0, 0),
     val geofenceEnabled: Boolean = true,
@@ -37,9 +47,24 @@ class MainViewModel(
     private val userRepository: UserRepository,
     private val settingsRepository: SettingsRepository,
     private val mealRepository: MealRepository,
+    private val cardRepository: CardRepository,
+    cardReader: MenzaCardReader,
 ) : ViewModel() {
+    val nfcStatus: StateFlow<NfcStatus> = cardReader.status
+
     private val _uiState = MutableStateFlow(MainUiState())
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
+
+    /** Student cards held to the phone. A read card is saved before it is emitted. */
+    val cardScans: SharedFlow<CardScan> =
+        cardReader.scans
+            .onEach { if (it is CardScan.Read) saveScan(it) }
+            .shareIn(viewModelScope, SharingStarted.Eagerly)
+
+    private suspend fun saveScan(scan: CardScan.Read) {
+        updateMealCounts(mealRepository.getMealCounts().first().updatedFrom(scan))
+        cardRepository.saveScan(scan)
+    }
 
     fun initialize() {
         viewModelScope.launch {
@@ -58,6 +83,7 @@ class MainViewModel(
                     lunchTokenWarning = settings.lunchTokenWarning,
                     dinnerTokenWarning = settings.dinnerTokenWarning,
                     userId = userId,
+                    contactId = userRepository.getContactId(),
                     isFirstWelcome = settings.firstWelcome,
                     geofenceEnabled = settings.geofenceEnabled,
                     eatingSpeedThreshold = settings.eatingSpeedThreshold,

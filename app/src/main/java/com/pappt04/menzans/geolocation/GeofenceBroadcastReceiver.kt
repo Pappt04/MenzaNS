@@ -19,6 +19,7 @@ import com.pappt04.menzans.models.MealData
 import com.pappt04.menzans.models.Uitext
 import com.pappt04.menzans.notifications.sendAteMealNotification
 import com.pappt04.menzans.notifications.sendAutomaticDeductNotification
+import com.pappt04.menzans.repository.CardRepository
 import com.pappt04.menzans.repository.GeofenceRepository
 import com.pappt04.menzans.repository.MealRepository
 import com.pappt04.menzans.repository.SettingsRepository
@@ -31,6 +32,8 @@ import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 import java.util.Date
 import kotlin.math.abs
 
@@ -44,6 +47,7 @@ class GeofenceBroadcastReceiver :
     private val statisticsRepository: StatisticsRepository by inject()
     private val userRepository: UserRepository by inject()
     private val settingsRepository: SettingsRepository by inject()
+    private val cardRepository: CardRepository by inject()
 
     override fun onReceive(
         context: Context?,
@@ -163,15 +167,34 @@ class GeofenceBroadcastReceiver :
         if (mealdata == null) return 0
 
         val mealIndex = findMealIndex(mealdata)
+        val counts = mealRepository.getMealCounts().first()
+
+        // "Use a token" already logged this meal and took its token.
+        if (statisticsRepository.isLoggedToday(mealdata.name, since = timeEntered)) return counts.count(mealIndex)
 
         statisticsRepository.appendMealEvent(
             EatingStatisticsData(LocalDate.now(), timeEntered, timeExited, mealdata.name),
         )
 
+        // A card read during the visit already gave us the count that is on the card.
+        val lastRead = cardRepository.getCardInfo().first().lastread
+        if (isDuringVisit(lastRead, timeEntered)) return counts.count(mealIndex)
+
         // Atomic read-modify-write: prevents double-deduction if the geofence fires
         // multiple times in rapid succession.
         return mealRepository.decrementMealCount(mealIndex)
     }
+}
+
+/** @param timeEntered "HH:mm", today */
+fun isDuringVisit(
+    epochMillis: Long,
+    timeEntered: String,
+    today: LocalDate = LocalDate.now(),
+    zone: ZoneId = ZoneId.systemDefault(),
+): Boolean {
+    val entered = runCatching { today.atTime(LocalTime.parse(timeEntered)).atZone(zone) }.getOrNull() ?: return false
+    return epochMillis >= entered.toInstant().toEpochMilli()
 }
 
 /**

@@ -12,6 +12,10 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
+    /** Sent with every request once the user is loaded. See UserRepository. */
+    @Volatile
+    var userToken = ""
+
     private val okHttpClient =
         OkHttpClient
             .Builder()
@@ -25,10 +29,11 @@ object RetrofitClient {
                             .build(),
                     )
                 }
-                // Attach the API key to every request
+                // Attach the API key and the user token to every request
                 addInterceptor { chain ->
                     val request = chain.request().newBuilder()
                         .header("X-API-Key", APP_API_KEY)
+                        .apply { if (userToken.isNotEmpty()) header("Authorization", "Bearer $userToken") }
                         .build()
                     chain.proceed(request)
                 }
@@ -37,6 +42,8 @@ object RetrofitClient {
                         HttpLoggingInterceptor().apply {
                             // Headers only — never log request/response bodies in any build
                             level = HttpLoggingInterceptor.Level.HEADERS
+                            redactHeader("Authorization")
+                            redactHeader("X-API-Key")
                         },
                     )
                 }

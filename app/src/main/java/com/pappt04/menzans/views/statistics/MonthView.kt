@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
@@ -13,16 +12,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pappt04.menzans.data.consts.CalendarData.mealNames
 import java.time.LocalDate
-import java.time.Month
 import java.time.YearMonth
-import java.util.*
 
 import androidx.compose.ui.res.stringResource
 import com.pappt04.menzans.models.EatingStatisticsData
@@ -32,51 +29,46 @@ import com.pappt04.menzans.geolocation.findEngMeal
 import com.pappt04.menzans.viewmodels.StatisticsViewModel
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.time.format.TextStyle
+import com.pappt04.menzans.views.common.appLocale
 
 @Composable
 fun CalendarMonthView(
-    monthName: String,
+    yearMonth: YearMonth,
     data: List<EatingStatisticsData>,
+    canAdd: Boolean,
     viewModel: StatisticsViewModel
 ) {
-    val currentYear = LocalDate.now().year
-    val currentMonth = LocalDate.now().month
-    val month = Month.valueOf(monthName.uppercase(Locale.getDefault()))
-    val yearMonth = when (currentMonth.value >= month.value) {
-        true -> YearMonth.of(currentYear, month)
-        false -> YearMonth.of(currentYear - 1, month)
-    }
+    val monthName = yearMonth.month.name
     val startOfMonth = yearMonth.atDay(1)
     val totalDays = yearMonth.lengthOfMonth()
     val startDayOfWeekIndex = startOfMonth.dayOfWeek.value - 1
     val today = LocalDate.now()
 
     // Get localized names for days of the week
-    val daysOfWeek = remember {
+    val locale = appLocale()
+    val daysOfWeek = remember(locale) {
         DayOfWeek.entries.map { dayOfWeek ->
-            dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())
+            dayOfWeek.getDisplayName(TextStyle.NARROW_STANDALONE, locale)
         }
     }
 
     // Generate the list of days
     val days = (1..totalDays).map { day -> yearMonth.atDay(day) }
 
-    val selectedDay = remember { mutableStateOf(today) }
+    val selectedDay = remember(yearMonth) {
+        mutableStateOf(if (YearMonth.from(today) == yearMonth) today else startOfMonth)
+    }
 
     val showDialog = remember { mutableStateOf(false) }
+    val eatenOn = remember(data) { data.mapTo(HashSet()) { it.date } }
 
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp),
-        border = BorderStroke(1.dp, Color.Gray),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    ) {
+    Column {
+        HorizontalDivider(modifier = Modifier.padding(bottom = 16.dp))
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Day Headers using localized day names
@@ -85,7 +77,13 @@ fun CalendarMonthView(
                 horizontalArrangement = Arrangement.Absolute.SpaceEvenly
             ) {
                 daysOfWeek.forEach { day ->
-                    Text(text = day, modifier = Modifier.weight(1f), maxLines = 1)
+                    Text(
+                        text = day,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                    )
                 }
             }
 
@@ -129,10 +127,11 @@ fun CalendarMonthView(
                                     .weight(1f)
                                     .padding(4.dp)
                                     .clickable { selectedDay.value = day },
-                                color = if (isToday) {
+                                shape = MaterialTheme.shapes.small,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else if (isToday || day in eatenOn) {
                                     MaterialTheme.colorScheme.primaryContainer
-                                } else if (isSelected) {
-                                    MaterialTheme.colorScheme.tertiaryContainer
                                 } else {
                                     MaterialTheme.colorScheme.surface
                                 }
@@ -143,11 +142,7 @@ fun CalendarMonthView(
                                 ) {
                                     Text(
                                         text = day.dayOfMonth.toString(),
-                                        color = if (isToday || isSelected) {
-                                            Color.White
-                                        } else {
-                                            MaterialTheme.colorScheme.onBackground
-                                        }
+                                        fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
                                     )
                                 }
                             }
@@ -180,7 +175,7 @@ fun CalendarMonthView(
 
                 ConsumedMealsDay(monthName, selectedDay, data, viewModel)
 
-                Button(
+                if (canAdd) Button(
                     onClick = { showDialog.value = true },
                     modifier =
                     Modifier
@@ -215,7 +210,7 @@ fun ConsumedMealsDay(
             .padding(10.dp)
     ) {
         Text(
-            text = "${day.value}",
+            text = day.value.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(appLocale())),
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.titleLarge,
@@ -259,14 +254,15 @@ fun MealView(
         suffix = {
             Icon(
                 imageVector = Icons.Filled.Clear,
-                contentDescription = null,
+                contentDescription = stringResource(R.string.remove_meal),
                 modifier = Modifier
-                    .fillMaxHeight()
+                    .size(48.dp)
                     .clickable {
                         scope.launch {
                             viewModel.removeMealEvent(mealEvent, monthName)
                         }
                     }
+                    .padding(12.dp)
             )
         },
         onValueChange = {},
