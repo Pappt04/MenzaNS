@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -47,6 +50,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 
+private const val DAYS_SHOWN = 7
 private val menuDate = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
 private fun parseDate(key: String): LocalDate? = runCatching { LocalDate.parse(key, menuDate) }.getOrNull()
@@ -83,6 +87,13 @@ internal fun MenuContent(
 ) {
     val dates = remember(week) { week.keys.sortedWith(MenuViewModel.dateKeyComparator) }
     val date = selected?.let(::parseDate)
+    val dayRow = rememberLazyListState()
+
+    // The canteen publishes up to half a month, so start with the selected day in the middle.
+    LaunchedEffect(dates, selected == null) {
+        val index = dates.indexOf(selected)
+        if (index >= 0) dayRow.scrollToItem((index - DAYS_SHOWN / 2).coerceAtLeast(0))
+    }
 
     FieldScreen(
         padding = padding,
@@ -98,8 +109,8 @@ internal fun MenuContent(
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Bold,
             )
-            Row(Modifier.fillMaxWidth().padding(top = 14.dp)) {
-                dates.forEach { key -> Day(key, key == selected, Modifier.weight(1f)) { onSelect(key) } }
+            LazyRow(Modifier.fillMaxWidth().padding(top = 14.dp), dayRow) {
+                items(dates) { key -> Day(key, key == selected, Modifier.fillParentMaxWidth(1f / DAYS_SHOWN)) { onSelect(key) } }
             }
         },
     ) {

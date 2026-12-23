@@ -1,57 +1,73 @@
-
-![Logo](https://github.com/user-attachments/assets/cafd796c-a697-4296-b053-bb4672d69298)
-
+<img src="app/src/main/ic_launcher-playstore.png" alt="MenzaNS logo" width="96">
 
 # MenzaNS
 
-MenzaNS is a mobile application for students at the University of Novi Sad (UNS) that simplifies token tracking and optimizes waiting times in queues at the canteen. The app utilizes Google's Geofencing API to automate token management based on your location.
-## License
+An Android app for students who eat at the University of Novi Sad canteen. It shows how long the queue is, what is on the menu
+and how many meal tokens you have left.
 
-[![AGPL License](https://img.shields.io/badge/license-AGPL-blue.svg)](http://www.gnu.org/licenses/agpl-3.0)
-## Badges
+**[Download the APK](https://github.com/Pappt04/MenzaNS/releases/latest/download/MenzaNS.apk)** · [Website](https://apollo4.duckdns.org/menzans/) · [All releases](https://github.com/Pappt04/MenzaNS/releases)
 
-![Stars](https://img.shields.io/github/stars/Pappt04%2FMenzaNS)
-![Repo Size](https://img.shields.io/github/repo-size/Pappt04/MenzaNS)
-![Activity](https://img.shields.io/github/commit-activity/m/Pappt04/MenzaNS)
+![Home with a short and a long queue, menu, statistics and card screens](design/built.png)
+
 ## Features
 
-- Token tracking
-- Live wait times
-- Line size prediction
-- Token usage statistics
-- Useful links for students
-- Light/Dark mode
-- Menza menu
+- **Queue:** the current wait, the expected crowd for the rest of the day and when it gets quieter. You can report your own wait.
+- **Canteen card:** hold the card to the phone to read your tokens, balance and last transaction over NFC. Reading never changes the card.
+- **Tokens:** use a token with one tap, or let the app count your visits by location. It warns you when you are running low.
+- **Menu:** breakfast, lunch and dinner for every day the canteen has published.
+- **Statistics:** meals and spending by month.
+- Home screen widget, light and dark theme, English, Serbian and Hungarian.
 
-## Installation
+The expected crowd is a forecast, not a live count; the app shows the date it was made.
 
-[Download the APK](https://github.com/Pappt04/MenzaNS/releases/latest/download/MenzaNS.apk). The app is currently not on Google Play.
+## Install
 
-## Tech Stack
+The app is currently not on Google Play. You need Android 11 or newer.
 
-**Client:** Kotlin, Jetpack Compose
+1. Download [MenzaNS.apk](https://github.com/Pappt04/MenzaNS/releases/latest/download/MenzaNS.apk) on your phone and open it.
+2. Allow your browser to install apps when Android asks.
 
-**Server:** Golang, Python, Gin Web Framework
+If Android refuses to update an older MenzaNS, that one was signed with a different key. Uninstall it first; this deletes the
+data saved in the app. To update later, install the newest APK over the old one.
 
+## Privacy
 
-## Authors
+The app sends the server a random user ID, the times you enter and leave the canteen, your logged meals and the waits you report.
+What it reads from the card stays on the phone. The card also holds your JMBG, which the app never decodes, shows or stores.
+See the [privacy policy](https://apollo4.duckdns.org/menzaapi/webapi/privacyPolicy) and
+[how to delete your data](https://apollo4.duckdns.org/menzaapi/webapi/dataDeletionDisclosure).
 
-- [@Pappt04](https://www.github.com/Pappt04)
+## Development
 
+You need JDK 17 and the Android SDK (API 36).
 
-## Feedback
+```bash
+./gradlew assembleDebug                          # debug APK, installs next to the released app
+./gradlew testDebugUnitTest :menzacard:test      # unit tests
+./gradlew assembleRelease                        # minified APK
+```
 
-If you have any feedback, please reach out to us at apollo4.labs@gmail.com
+The debug build talks to a server on your own network: set its address in
+[`app/src/debug/.../AppConfig.kt`](app/src/debug/java/com/pappt04/menzans/data/consts/AppConfig.kt).
 
+Release builds are signed with the key named in `keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`),
+or with the debug key when that file is missing. The file is ignored by Git; never commit it. Raise both numbers in
+[`app/version.properties`](app/version.properties) before a release, and name the uploaded file `MenzaNS.apk` so the download link keeps working.
 
-## Links
+| Folder | Contents |
+|---|---|
+| `app/` | The app: Kotlin, Jetpack Compose, Koin, Retrofit, Room, DataStore |
+| [`menzacard/`](menzacard/README.md) | Library that reads the canteen card |
+| `design/` | Mockups and logo |
 
-[Website](https://apollo4.duckdns.org/menzaapi/)
+More about the tests is in [TESTING.md](TESTING.md).
 
-[Privacy Policy](https://apollo4.duckdns.org/menzaapi/privacyPolicy)
+## Credits
 
-[Data Disclosure](https://apollo4.duckdns.org/menzaapi/privacyPolicy)
-## Support
+Made by [Pappt04](https://github.com/Pappt04). The card reader is based on [Menzomat](https://github.com/MikMik1011/menzomat) by Miša Stefanović.
 
-For support, email apollo4.labs@gmail.com.
+Questions and feedback: apollo4.labs@gmail.com
 
+## License
+
+[AGPL-3.0](LICENSE)

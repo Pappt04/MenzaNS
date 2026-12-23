@@ -11,7 +11,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -37,7 +37,7 @@ fun MenzaScaffold(mainViewModel: MainViewModel) {
     val state by mainViewModel.uiState.collectAsState()
     val nfc by mainViewModel.nfcStatus.collectAsState()
     val canScan = nfc != NfcStatus.Unavailable
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     LaunchedEffect(mainViewModel) {
         mainViewModel.cardScans.collect { scan ->
@@ -50,7 +50,7 @@ fun MenzaScaffold(mainViewModel: MainViewModel) {
                 }
             }
             snackbarHostState.currentSnackbarData?.dismiss()
-            launch { snackbarHostState.showSnackbar(context.getString(message)) }
+            launch { snackbarHostState.showSnackbar(resources.getString(message)) }
         }
     }
 

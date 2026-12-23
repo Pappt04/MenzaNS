@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -43,6 +44,7 @@ fun BalanceDialog(
     onDismissRequest: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var mText by remember { mutableStateOf("") }
 
     Dialog(onDismissRequest = onDismissRequest) {
@@ -92,7 +94,7 @@ fun BalanceDialog(
                         onClick = {
                             Toast.makeText(
                                 context,
-                                context.getString(R.string.your_balance_is_still_rsd, balance.toString()),
+                                resources.getString(R.string.your_balance_is_still_rsd, balance.toString()),
                                 Toast.LENGTH_SHORT,
                             ).show()
                             onDismissRequest()
@@ -106,7 +108,7 @@ fun BalanceDialog(
                             onAdd(amount)
                             Toast.makeText(
                                 context,
-                                context.getString(R.string.your_balance_is_now_rsd, (balance + amount).coerceAtLeast(0).toString()),
+                                resources.getString(R.string.your_balance_is_now_rsd, (balance + amount).coerceAtLeast(0).toString()),
                                 Toast.LENGTH_SHORT,
                             ).show()
                             onDismissRequest()

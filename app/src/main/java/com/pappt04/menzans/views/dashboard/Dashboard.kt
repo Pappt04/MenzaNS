@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -111,6 +112,7 @@ fun DashboardScreen(
     menuViewModel: MenuViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val meals by viewModel.meals.collectAsState()
     val counts by viewModel.mealCounts.collectAsState()
@@ -151,7 +153,7 @@ fun DashboardScreen(
 
     fun say(message: Int) = scope.launch {
         snackbar.currentSnackbarData?.dismiss()
-        snackbar.showSnackbar(context.getString(message))
+        snackbar.showSnackbar(resources.getString(message))
     }
     fun useToken(meal: Int) {
         viewModel.useToken(meal)
