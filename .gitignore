@@ -38,3 +38,5 @@ local.properties
 .editorconfig
 /keystore.properties.template
 /.idea/markdown.xml
+
+/.kotlin/
