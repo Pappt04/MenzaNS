@@ -174,7 +174,7 @@
     <string name="trend_longer">Getting longer.</string>
     <string name="quiet_from">Quiet from %1$s.</string>
     <string name="usual_wait_note">Usual wait at this hour. No recent reports.</string>
-    <string name="typical_week">Typical week, not live.</string>
+    <string name="typical_day">Typical day</string>
     <string name="busiest_at">Forecast: busiest at %1$s</string>
     <string name="use_token_breakfast">Use a breakfast token</string>
     <string name="use_token_lunch">Use a lunch token</string>

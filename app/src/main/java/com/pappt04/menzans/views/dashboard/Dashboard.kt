@@ -312,7 +312,7 @@ internal fun HomeContent(
             QueueChart(state.bars, now, colors)
             if (state.bars.isNotEmpty()) {
                 Text(
-                    stringResource(R.string.typical_week),
+                    stringResource(R.string.typical_day),
                     color = colors.muted,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 4.dp),

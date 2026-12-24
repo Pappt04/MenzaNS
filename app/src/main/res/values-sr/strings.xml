@@ -170,7 +170,7 @@
     <string name="trend_longer">Red se povećava.</string>
     <string name="quiet_from">Bez gužve od %1$s.</string>
     <string name="usual_wait_note">Uobičajeno čekanje u ovo doba. Nema novijih prijava.</string>
-    <string name="typical_week">Uobičajena nedelja, nije uživo.</string>
+    <string name="typical_day">Uobičajen dan</string>
     <string name="busiest_at">Prognoza: najveća gužva u %1$s</string>
     <string name="use_token_breakfast">Iskoristi bon za doručak</string>
     <string name="use_token_lunch">Iskoristi bon za ručak</string>

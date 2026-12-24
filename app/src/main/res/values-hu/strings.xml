@@ -168,7 +168,7 @@
     <string name="trend_longer">A sor nő.</string>
     <string name="quiet_from">Nyugodt ettől: %1$s.</string>
     <string name="usual_wait_note">Ilyenkor ez a szokásos várakozás. Nincs friss bejelentés.</string>
-    <string name="typical_week">Átlagos hét, nem élő adat.</string>
+    <string name="typical_day">Átlagos nap</string>
     <string name="busiest_at">Előrejelzés: legzsúfoltabb ekkor: %1$s</string>
     <string name="use_token_breakfast">Reggelijegy felhasználása</string>
     <string name="use_token_lunch">Ebédjegy felhasználása</string>
