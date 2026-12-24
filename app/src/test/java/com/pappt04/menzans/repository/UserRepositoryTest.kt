@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
@@ -71,5 +73,27 @@ class UserRepositoryTest {
     fun failedRegistrationKeepsTheId() = load(SavedUser("old"), Response.error(500, "".toResponseBody())) { repository, store, _ ->
         verifyNothingSaved(store)
         assertEquals("old", repository.getUserId())
+    }
+
+    @Test
+    fun deletedUserIsForgottenButTheOldIdIsKept() = load(SavedUser("me", "me.sig", "old"), new) { repository, store, api ->
+        `when`(api.deleteUser("me")).thenReturn(Response.success(null))
+        assertTrue(repository.deleteUser())
+        verify(store).saveUser(SavedUser(previousId = "old"))
+        assertEquals("", RetrofitClient.userToken)
+        assertEquals("old", repository.getContactId())
+    }
+
+    @Test
+    fun failedDeletionKeepsTheUser() = load(SavedUser("me", "me.sig"), new) { repository, store, api ->
+        `when`(api.deleteUser("me")).thenReturn(Response.error(500, "".toResponseBody()))
+        assertFalse(repository.deleteUser())
+        verifyNothingSaved(store)
+        assertEquals("me", repository.getContactId())
+    }
+
+    @Test
+    fun newUserAfterDeletionKeepsTheOldId() = load(SavedUser(previousId = "old"), new) { _, store, _ ->
+        verify(store).saveUser(SavedUser("new", "new.sig", "old"))
     }
 }

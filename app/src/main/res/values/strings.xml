@@ -239,4 +239,22 @@
     <string name="stat_visit">Usual length of a visit</string>
     <string name="stat_weekday">Most meals on</string>
     <string name="stat_saved">Saved with budget prices</string>
+
+    <!-- Votes for dishes, data deletion -->
+    <string name="rate_dishes">Rate the food</string>
+    <string name="rate_dishes_hint">Tap your vote again to take it back.</string>
+    <string name="dish_good">%1$s is good</string>
+    <string name="dish_bad">%1$s is bad</string>
+    <string name="dish_rated">You voted here. Change your vote</string>
+    <string name="dish_ranking">Best and worst dishes</string>
+    <string name="dish_ranking_hint">Share of good votes, for dishes with at least 5 votes.</string>
+    <string name="dish_ranking_empty">No dish has 5 votes yet. Tap a dish on today\'s menu to vote.</string>
+    <string name="vote_failed">Your vote was not saved. Check your internet and try again.</string>
+    <string name="delete_my_data_explanation">This permanently deletes your user ID, logged meals and votes from our server. What is saved on this phone stays until you uninstall the app.</string>
+    <string name="data_deleted">Your data on the server is deleted.</string>
+    <string name="data_deletion_by_mail">Please send the email to have the rest deleted.</string>
+    <plurals name="dish_votes">
+        <item quantity="one">%d vote</item>
+        <item quantity="other">%d votes</item>
+    </plurals>
 </resources>

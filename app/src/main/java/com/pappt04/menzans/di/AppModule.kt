@@ -50,7 +50,7 @@ val appModule: Module =
         single { CardRepository(get(), androidContext()) }
         single { SettingsRepository(get()) }
         single { WaitTimeRepository(get()) }
-        single { MenuRepository(get()) }
+        single { MenuRepository(get(), get()) }
         single { StatisticsRepository(get(), get(), get()) }
         single { GeofenceRepository(get(), get(), androidContext()) }
 

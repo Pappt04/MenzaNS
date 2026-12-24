@@ -53,7 +53,6 @@ class SettingsDataStoreManager(
             it[BREAKFAST_TOKEN_WARNING] = settingsData.breakfastTokenWarning
             it[LUNCH_TOKEN_WARNING] = settingsData.lunchTokenWarning
             it[DINNER_TOKEN_WARNING] = settingsData.dinnerTokenWarning
-            it[USERID] = settingsData.userID
             it[FIRST_WELCOME] = settingsData.firstWelcome
             it[GEOFENCE_ENABLED] = settingsData.geofenceEnabled
             it[EATING_SPEED_THRESHOLD] = settingsData.eatingSpeedThreshold

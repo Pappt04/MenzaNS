@@ -105,6 +105,14 @@ class MainViewModel(
         }
     }
 
+    fun deleteMyData(onResult: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val isDeleted = userRepository.deleteUser()
+            _uiState.value = _uiState.value.copy(userId = userRepository.getUserId(), contactId = userRepository.getContactId())
+            onResult(isDeleted)
+        }
+    }
+
     fun updateDarkTheme(enabled: Boolean) {
         _uiState.value = _uiState.value.copy(darkTheme = enabled)
         persistSettings()

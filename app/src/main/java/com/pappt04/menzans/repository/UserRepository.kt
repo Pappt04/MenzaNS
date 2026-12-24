@@ -37,7 +37,7 @@ class UserRepository(
             }
             // A server without tokens is no reason to give up the ID we have.
             if (new != null && new.userID.isNotEmpty() && (user.id.isEmpty() || !new.token.isNullOrEmpty())) {
-                user = SavedUser(new.userID, new.token.orEmpty(), previousId = user.id)
+                user = SavedUser(new.userID, new.token.orEmpty(), previousId = user.id.ifEmpty { user.previousId })
                 settingsDataStoreManager.saveUser(user)
             }
         }
@@ -50,16 +50,26 @@ class UserRepository(
     /** The ID to quote to the developer: it finds all data of this user on the server. */
     fun getContactId(): String = listOf(_userId.value, previousId).filter { it.isNotEmpty() }.joinToString(" / ")
 
-    suspend fun deleteUser() {
-        val id = _userId.value
-        if (id.isEmpty()) return
+    /**
+     * Deletes everything the server stores about this user. The next visit, vote or app start registers a new one.
+     * [previousId] cannot be deleted this way, because nothing proves it is theirs; it stays in [getContactId].
+     */
+    suspend fun deleteUser(): Boolean = loading.withLock {
+        if (_userId.value.isEmpty() || RetrofitClient.userToken.isEmpty()) return false
 
-        try {
-            withContext(Dispatchers.IO) {
-                apiService.deleteUser(id)
-            }
+        val isDeleted = try {
+            val response = withContext(Dispatchers.IO) { apiService.deleteUser(_userId.value) }
+            // 404: an earlier attempt worked, but its answer never arrived.
+            response.isSuccessful || response.code() == 404
         } catch (_: Exception) {
+            false
         }
+        if (isDeleted) {
+            settingsDataStoreManager.saveUser(SavedUser(previousId = previousId))
+            _userId.value = ""
+            RetrofitClient.userToken = ""
+        }
+        isDeleted
     }
 
     fun getUserId(): String = _userId.value
