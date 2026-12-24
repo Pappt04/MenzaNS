@@ -169,7 +169,8 @@
     <string name="trend_shorter">Red se smanjuje.</string>
     <string name="trend_longer">Red se povećava.</string>
     <string name="quiet_from">Bez gužve od %1$s.</string>
-    <string name="forecast_from">Uobičajena nedelja, nije uživo. Prognoza od %1$s</string>
+    <string name="usual_wait_note">Uobičajeno čekanje u ovo doba. Nema novijih prijava.</string>
+    <string name="typical_week">Uobičajena nedelja, nije uživo.</string>
     <string name="busiest_at">Prognoza: najveća gužva u %1$s</string>
     <string name="use_token_breakfast">Iskoristi bon za doručak</string>
     <string name="use_token_lunch">Iskoristi bon za ručak</string>
@@ -226,4 +227,15 @@
         <item quantity="few">%d neiskorišćena obroka su istekla</item>
         <item quantity="other">%d neiskorišćenih obroka je isteklo</item>
     </plurals>
+
+    <!-- Detection, statistics and website -->
+    <string name="undo">Poništi</string>
+    <string name="menzans_website">MenzaNS veb-sajt</string>
+    <string name="usually_at">obično u %1$s</string>
+    <string name="your_habits">Tvoje navike</string>
+    <string name="stat_change">U odnosu na iste dane mesec ranije</string>
+    <string name="stat_days">Broj dana sa obrokom</string>
+    <string name="stat_visit">Uobičajeno trajanje posete</string>
+    <string name="stat_weekday">Dan sa najviše obroka</string>
+    <string name="stat_saved">Ušteda uz budžetske cene</string>
 </resources>

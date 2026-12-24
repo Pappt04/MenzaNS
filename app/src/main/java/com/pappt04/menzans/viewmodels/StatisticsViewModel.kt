@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.YearMonth
 
 class StatisticsViewModel(
     private val statisticsRepository: StatisticsRepository,
@@ -24,6 +25,9 @@ class StatisticsViewModel(
 
     private val _statistics = MutableStateFlow<List<EatingStatisticsData>>(emptyList())
     val statistics: StateFlow<List<EatingStatisticsData>> = _statistics.asStateFlow()
+
+    private val _previousMonth = MutableStateFlow<List<EatingStatisticsData>>(emptyList())
+    val previousMonth: StateFlow<List<EatingStatisticsData>> = _previousMonth.asStateFlow()
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
@@ -38,8 +42,9 @@ class StatisticsViewModel(
     private val pageSize = 50
 
     /** Keeps the previous month on screen until the new one is there. */
-    fun loadStatistics(month: String) {
+    fun loadStatistics(month: YearMonth) {
         viewModelScope.launch {
+            _previousMonth.value = statisticsRepository.getStatisticsForMonth(month.minusMonths(1))
             _statistics.value = statisticsRepository.getStatisticsForMonth(month)
             _isLoading.value = false
         }
@@ -57,14 +62,14 @@ class StatisticsViewModel(
 
     fun loadPreviousHistoryPage() = loadHistoryPage((currentHistoryPage - 1).coerceAtLeast(0))
 
-    fun addMealEvent(mealData: EatingStatisticsData, month: String) {
+    fun addMealEvent(mealData: EatingStatisticsData, month: YearMonth) {
         viewModelScope.launch {
             statisticsRepository.addMealEvent(mealData)
             loadStatistics(month)
         }
     }
 
-    fun removeMealEvent(data: EatingStatisticsData, month: String) {
+    fun removeMealEvent(data: EatingStatisticsData, month: YearMonth) {
         viewModelScope.launch {
             statisticsRepository.removeMealEvent(data)
             loadStatistics(month)

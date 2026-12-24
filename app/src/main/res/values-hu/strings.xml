@@ -167,7 +167,8 @@
     <string name="trend_shorter">A sor rövidül.</string>
     <string name="trend_longer">A sor nő.</string>
     <string name="quiet_from">Nyugodt ettől: %1$s.</string>
-    <string name="forecast_from">Átlagos hét, nem élő adat. Előrejelzés: %1$s</string>
+    <string name="usual_wait_note">Ilyenkor ez a szokásos várakozás. Nincs friss bejelentés.</string>
+    <string name="typical_week">Átlagos hét, nem élő adat.</string>
     <string name="busiest_at">Előrejelzés: legzsúfoltabb ekkor: %1$s</string>
     <string name="use_token_breakfast">Reggelijegy felhasználása</string>
     <string name="use_token_lunch">Ebédjegy felhasználása</string>
@@ -221,4 +222,15 @@
         <item quantity="one">%d fel nem használt étkezés lejárt</item>
         <item quantity="other">%d fel nem használt étkezés lejárt</item>
     </plurals>
+
+    <!-- Detection, statistics and website -->
+    <string name="undo">Visszavonás</string>
+    <string name="menzans_website">MenzaNS weboldal</string>
+    <string name="usually_at">általában %1$s</string>
+    <string name="your_habits">Szokásaid</string>
+    <string name="stat_change">Az előző hónap ugyanezen napjaihoz képest</string>
+    <string name="stat_days">Napok, amikor itt ettél</string>
+    <string name="stat_visit">Egy látogatás szokásos hossza</string>
+    <string name="stat_weekday">A legtöbb étkezés napja</string>
+    <string name="stat_saved">Megtakarítás az államilag támogatott árakkal</string>
 </resources>

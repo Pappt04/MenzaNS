@@ -9,7 +9,8 @@ import androidx.core.app.NotificationCompat
 import com.pappt04.menzans.R
 import com.pappt04.menzans.data.consts.MealSample
 import com.pappt04.menzans.data.consts.NotificationConstants
-import com.pappt04.menzans.models.MealData
+import com.pappt04.menzans.geolocation.FinishedVisit
+import com.pappt04.menzans.geolocation.clock
 import com.pappt04.menzans.views.MainActivity
 
 fun createChannel(context: Context) {
@@ -28,48 +29,30 @@ fun createChannel(context: Context) {
     }
 }
 
-fun NotificationManager.sendAteMealNotification(
-    context: Context,
-    timeEntered: String,
-    timeExited: String,
-    mealData: MealData,
-) {
-    val flag =
-        PendingIntent.FLAG_IMMUTABLE
+private fun visitAction(context: Context, visit: FinishedVisit, action: String): PendingIntent =
+    PendingIntent.getBroadcast(
+        context,
+        0,
+        Intent(context, NotificationBroadcastReceiver::class.java)
+            .setAction(action)
+            .putExtra("ENTERED", visit.entered)
+            .putExtra("EXITED", visit.exited)
+            .putExtra("MEAL", visit.meal.ordinal)
+            .putExtra("TOKENS", visit.tokensTaken),
+        // Without UPDATE_CURRENT the buttons would still carry the previous visit.
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_ONE_SHOT,
+    )
 
+internal fun NotificationManager.sendAteMealNotification(
+    context: Context,
+    visit: FinishedVisit,
+) {
     val tapIntent =
         Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
     val tapPendingIntent: PendingIntent =
         PendingIntent.getActivity(context, 0, tapIntent, PendingIntent.FLAG_IMMUTABLE)
-
-    val dismissIntent =
-        Intent(context, NotificationBroadcastReceiver::class.java).apply {
-            putExtra("ACTION", NotificationConstants.ACTION_DISMISS)
-            putExtra("START_TIME", timeEntered)
-            putExtra("END_TIME", timeExited)
-            putExtra("MEAL", mealData.name.asString(context))
-        }
-    val dismissPendingIntent = PendingIntent.getBroadcast(context, 100, dismissIntent, flag)
-
-    val confrimIntent =
-        Intent(context, NotificationBroadcastReceiver::class.java).apply {
-            putExtra("ACTION", NotificationConstants.ACTION_CONFIRM)
-            putExtra("START_TIME", timeEntered)
-            putExtra("END_TIME", timeExited)
-            putExtra("MEAL", mealData.name.asString(context))
-        }
-    val confirmPendingIntent = PendingIntent.getBroadcast(context, 200, confrimIntent, flag)
-
-    val doubleIntent =
-        Intent(context, NotificationBroadcastReceiver::class.java).apply {
-            putExtra("ACTION", NotificationConstants.ACTION_TWICE)
-            putExtra("START_TIME", timeEntered)
-            putExtra("END_TIME", timeExited)
-            putExtra("MEAL", mealData.name.asString(context))
-        }
-    val doublePendingIntent = PendingIntent.getBroadcast(context, 300, doubleIntent, flag)
 
     val notification =
         NotificationCompat
@@ -78,22 +61,21 @@ fun NotificationManager.sendAteMealNotification(
             .setContentText(
                 context.getString(
                     R.string.we_think_you_were_at_menza_from_to_notification,
-                    timeEntered,
-                    timeExited,
+                    clock(visit.entered),
+                    clock(visit.exited),
                 ),
             ).setSmallIcon(R.drawable.applogo_vector)
             .setContentIntent(tapPendingIntent)
             .setAutoCancel(true)
-            .addAction(0, context.getString(R.string.no), dismissPendingIntent)
-            .addAction(0, context.getString(R.string.yes), confirmPendingIntent)
-            .addAction(0, context.getString(R.string.twice), doublePendingIntent)
-    notify(NotificationConstants.NOTIFICATION_IDs.first, notification.build())
+            .addAction(0, context.getString(R.string.no), visitAction(context, visit, NotificationConstants.ACTION_DISMISS))
+            .addAction(0, context.getString(R.string.yes), visitAction(context, visit, NotificationConstants.ACTION_CONFIRM))
+            .addAction(0, context.getString(R.string.twice), visitAction(context, visit, NotificationConstants.ACTION_TWICE))
+    notify(NotificationConstants.MEAL_NOTIFICATION_ID, notification.build())
 }
 
-fun NotificationManager.sendAutomaticDeductNotification(
+internal fun NotificationManager.sendAutomaticDeductNotification(
     context: Context,
-    minutes: Int,
-    mealData: MealData,
+    visit: FinishedVisit,
 ) {
     val notification =
         NotificationCompat
@@ -102,13 +84,14 @@ fun NotificationManager.sendAutomaticDeductNotification(
             .setContentText(
                 context.getString(
                     R.string.we_think_you_were_at_menza_for_there_is_a_big_chance_you_ate_notification,
-                    minutes.toString(),
-                    mealData.name.asString(context),
+                    ((visit.exited - visit.entered) / 60_000).toString(),
+                    context.getString(visit.meal.labelRes),
                 ),
             ).setSmallIcon(R.drawable.applogo_vector)
             .setAutoCancel(true)
+            .addAction(0, context.getString(R.string.undo), visitAction(context, visit, NotificationConstants.ACTION_UNDO))
 
-    notify(100, notification.build())
+    notify(NotificationConstants.MEAL_NOTIFICATION_ID, notification.build())
 }
 
 fun NotificationManager.sendTopUpReminder(

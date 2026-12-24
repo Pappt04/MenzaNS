@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.pappt04.menzans.data.consts.GeofenceConstants
 import com.pappt04.menzans.models.SavedUser
 import com.pappt04.menzans.models.SettingsPreferences
 import kotlinx.coroutines.flow.map
@@ -97,7 +98,7 @@ class SettingsDataStoreManager(
                 breakfastNotifyThreshold = it[BREAKFAST_NOTIFY_THRESHOLD] ?: 70,
                 lunchNotifyThreshold = it[LUNCH_NOTIFY_THRESHOLD] ?: 70,
                 dinnerNotifyThreshold = it[DINNER_NOTIFY_THRESHOLD] ?: 70,
-                geofenceRadius = it[GEOFENCE_RADIUS] ?: 25f,
+                geofenceRadius = it[GEOFENCE_RADIUS] ?: GeofenceConstants.DEFAULT_RADIUS,
             )
         }
 

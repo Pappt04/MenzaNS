@@ -8,10 +8,8 @@ data class WaitTime(
     var density: String?,
     var validtime: String?,
     var trajectory: String?,
-    /** Where the forecast comes from. Null when the server has none. */
-    var forecast: ForecastInfo? = null,
-)
-
-data class ForecastInfo(
-    @SerializedName("updated_on") val updatedOn: String? = null,
-)
+    /** "forecast" when nobody reported lately and [waittime] is the usual one at this hour. */
+    @SerializedName("wait_source") var waitSource: String? = null,
+) {
+    val isUsual get() = waitSource == "forecast"
+}

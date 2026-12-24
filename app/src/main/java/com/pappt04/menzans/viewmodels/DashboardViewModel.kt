@@ -28,19 +28,18 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import java.time.OffsetDateTime
 import java.util.Date
 import java.util.Calendar
 
 /**
  * [minutes] is null while the first request runs and when it failed. [trend] is -1, 0 or 1.
- * [forecastFrom] is the day the queue forecast was made, null if unknown.
+ * [isUsual] marks the usual wait at this hour, which stands in while nobody reports.
  */
 data class WaitState(
     val minutes: Int? = null,
     val trend: Int = 0,
     val isLoading: Boolean = true,
-    val forecastFrom: LocalDate? = null,
+    val isUsual: Boolean = false,
 )
 
 internal fun WaitTime?.toWaitState(): WaitState {
@@ -49,7 +48,7 @@ internal fun WaitTime?.toWaitState(): WaitState {
         minutes = minutes,
         trend = if (minutes == null) 0 else trajectory?.toIntOrNull() ?: 0,
         isLoading = false,
-        forecastFrom = this?.forecast?.updatedOn?.let { runCatching { OffsetDateTime.parse(it).toLocalDate() }.getOrNull() },
+        isUsual = this?.isUsual == true,
     )
 }
 
@@ -108,9 +107,7 @@ class DashboardViewModel(
             if (mealRepository.getMealCounts().first().count(meal) == 0) return@launch
             val left = mealRepository.decrementMealCount(meal)
             val now = timeFormat.format(Date())
-            val limits = settingsRepository.getSettings().first()
-                .run { listOf(breakfastTokenWarning, lunchTokenWarning, dinnerTokenWarning) }
-            if (left <= limits[meal]) _tokenWarningEvent.emit(meal to left)
+            if (left <= settingsRepository.getSettings().first().tokenWarning(meal)) _tokenWarningEvent.emit(meal to left)
             statisticsRepository.addMealEvent(EatingStatisticsData(LocalDate.now(), now, now, meals.value[meal].name))
         }
     }

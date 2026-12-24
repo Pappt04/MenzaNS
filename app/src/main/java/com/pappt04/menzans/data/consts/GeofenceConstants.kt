@@ -5,11 +5,13 @@ import com.google.android.gms.location.Geofence
 import com.pappt04.menzans.models.LandmarkDataObject
 
 object GeofenceConstants {
-    const val INTENT_ACTION = "GEOFENCE-TRANSITION-INTENT-ACTION"
     const val REQUEST_CODE = 1100
 
-    const val EATING_SPEED_THRESHOLD = 15
-    const val DWELL_THRESHOLD = 5
+    /** Negative, because WorkManager (used by the widgets) numbers its jobs from 0 up. */
+    const val REFRESH_JOB_ID = -1101
+
+    /** Meters. Indoors a phone is often 20 to 50 m off, so a smaller area misses visits. */
+    const val DEFAULT_RADIUS = 50f
 
     val LANDMARKS =
         arrayOf(
@@ -19,7 +21,6 @@ object GeofenceConstants {
                     latitude = 45.245989
                     longitude = 19.849117
                 },
-                25f,
                 Geofence.NEVER_EXPIRE,
             ),
         )

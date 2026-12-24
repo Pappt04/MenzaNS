@@ -64,12 +64,13 @@ fun StatisticsScreen(
 ) {
     var month by rememberSaveable { mutableStateOf(YearMonth.now()) }
     val meals by viewModel.statistics.collectAsState()
+    val previous by viewModel.previousMonth.collectAsState()
     val onBudget by viewModel.onBudgetPricing.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
-    LaunchedEffect(month) { viewModel.loadStatistics(month.month.name) }
+    LaunchedEffect(month) { viewModel.loadStatistics(month) }
 
-    StatisticsContent(month, meals, onBudget, isLoading, padding, onSettings, onMonth = { month = it }) {
+    StatisticsContent(month, meals, previous, onBudget, isLoading, padding, onSettings, onMonth = { month = it }) {
         CalendarMonthView(month, meals, canAdd = !canScan, viewModel)
     }
 }
@@ -78,6 +79,7 @@ fun StatisticsScreen(
 internal fun StatisticsContent(
     month: YearMonth,
     meals: List<EatingStatisticsData>,
+    previous: List<EatingStatisticsData>,
     onBudget: Boolean,
     isLoading: Boolean,
     padding: PaddingValues,
@@ -126,14 +128,47 @@ internal fun StatisticsContent(
                     ) {
                         Box(Modifier.size(14.dp).background(colors[i], CircleShape))
                         Text(stringResource(label), Modifier.weight(1f))
+                        usualTime(meals, i)?.let {
+                            Text(stringResource(R.string.usually_at, "$it"), color = scheme.onSurfaceVariant)
+                        }
                         Text("${totals[i]}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                 }
             }
+            Habits(month, meals, previous, saved = if (onBudget) savedOnBudget(totals) else null)
         } else if (!isLoading) {
             Text(stringResource(R.string.no_meals), color = scheme.onSurfaceVariant)
         }
         calendar()
+    }
+}
+
+@Composable
+private fun Habits(month: YearMonth, meals: List<EatingStatisticsData>, previous: List<EatingStatisticsData>, saved: Int?) {
+    val locale = appLocale()
+
+    @Composable
+    fun Stat(label: Int, value: String) {
+        HorizontalDivider()
+        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            Text(stringResource(label), Modifier.weight(1f))
+            Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        }
+    }
+
+    Text(stringResource(R.string.your_habits), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+    Column {
+        changeFrom(previous, meals, month)?.let {
+            Stat(R.string.stat_change, if (it == 0) "0" else "%+d".format(locale, it))
+        }
+        Stat(R.string.stat_days, "${meals.distinctBy { it.date }.size}")
+        usualVisitMinutes(meals)?.let { Stat(R.string.stat_visit, "$it ${stringResource(R.string.min_unit)}") }
+        favoriteWeekday(meals)?.let {
+            Stat(R.string.stat_weekday, it.getDisplayName(TextStyle.FULL_STANDALONE, locale).replaceFirstChar { c -> c.titlecase(locale) })
+        }
+        saved?.let {
+            Stat(R.string.stat_saved, "${NumberFormat.getIntegerInstance(locale).format(it)} ${stringResource(R.string.rsd)}")
+        }
     }
 }
 

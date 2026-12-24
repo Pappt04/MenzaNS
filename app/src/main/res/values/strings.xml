@@ -98,7 +98,7 @@
     <string name="open_source_code">Open Source Code</string>
     <string name="developer_contact">Developer Contact</string>
     <string name="google_play">Google Play</string>
-    <string name="we_think_you_were_at_menza_for_there_is_a_big_chance_you_ate_notification">We think you were at Menza for %1$s minutes there is a big chance you ate %2$s</string>
+    <string name="we_think_you_were_at_menza_for_there_is_a_big_chance_you_ate_notification">You were at Menza for %1$s minutes, so you probably ate: %2$s</string>
     <string name="token_warning">Token Warning</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_section_price_tokens">Price &amp; Tokens</string>
@@ -173,7 +173,8 @@
     <string name="trend_shorter">Getting shorter.</string>
     <string name="trend_longer">Getting longer.</string>
     <string name="quiet_from">Quiet from %1$s.</string>
-    <string name="forecast_from">Typical week, not live. Forecast from %1$s.</string>
+    <string name="usual_wait_note">Usual wait at this hour. No recent reports.</string>
+    <string name="typical_week">Typical week, not live.</string>
     <string name="busiest_at">Forecast: busiest at %1$s</string>
     <string name="use_token_breakfast">Use a breakfast token</string>
     <string name="use_token_lunch">Use a lunch token</string>
@@ -227,4 +228,15 @@
         <item quantity="one">%d unused meal has expired</item>
         <item quantity="other">%d unused meals have expired</item>
     </plurals>
+
+    <!-- Detection, statistics and website -->
+    <string name="undo">Undo</string>
+    <string name="menzans_website">MenzaNS website</string>
+    <string name="usually_at">usually at %1$s</string>
+    <string name="your_habits">Your habits</string>
+    <string name="stat_change">Compared with the same days a month earlier</string>
+    <string name="stat_days">Days you ate here</string>
+    <string name="stat_visit">Usual length of a visit</string>
+    <string name="stat_weekday">Most meals on</string>
+    <string name="stat_saved">Saved with budget prices</string>
 </resources>

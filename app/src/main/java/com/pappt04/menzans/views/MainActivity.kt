@@ -3,7 +3,6 @@ package com.pappt04.menzans.views
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.compose.setContent
@@ -18,23 +17,30 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.pappt04.menzacard.MenzaCardReader
 import com.pappt04.menzans.views.navigation.MenzaScaffold
-import com.pappt04.menzans.data.consts.GeofenceConstants
+import com.pappt04.menzans.data.consts.PermissionData
 import com.pappt04.menzans.geolocation.GeofenceManager
 import com.pappt04.menzans.notifications.createChannel
+import com.pappt04.menzans.repository.SettingsRepository
 import com.pappt04.menzans.ui.theme.MenzaNSTheme
 import com.pappt04.menzans.viewmodels.MainViewModel
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : AppCompatActivity() {
-    private val NOTIFICATION_PERMISSION_CODE = 1004
-    private val FOREGROUND_LOCATION_PERMISSIONS = 1010
+    private val FOREGROUND_PERMISSIONS = 1010
     private val BACKGROUND_LOCATION_PERMISSION = 1011
 
     private val mainViewModel: MainViewModel by viewModel()
     private val cardReader: MenzaCardReader by inject()
+    private val settingsRepository: SettingsRepository by inject()
+    private val geofenceManager: GeofenceManager by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
@@ -49,25 +55,18 @@ class MainActivity : AppCompatActivity() {
               SystemClock.elapsedRealtime() - splashStartTime < 500L
         }
 
+        lifecycleScope.launch {
+            // Also runs after a permission dialog or the system settings, where location may have been granted.
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                settingsRepository.getSettings()
+                    .distinctUntilChangedBy { it.geofenceEnabled to it.geofenceRadius }
+                    .collect { geofenceManager.sync() }
+            }
+        }
+
         setContent {
             val context = LocalContext.current
             val state by mainViewModel.uiState.collectAsState()
-
-            // Register geofences once loaded
-            LaunchedEffect(state.isLoaded) {
-                if (state.isLoaded) {
-                    val geofenceManager = GeofenceManager(context)
-                    for (geofence in GeofenceConstants.LANDMARKS) {
-                        geofenceManager.addGeofence(
-                            geofence.key,
-                            geofence.location,
-                            state.geofenceRadius,
-                            geofence.expirationTimeInMillis,
-                        )
-                    }
-                    geofenceManager.registerGeofence()
-                }
-            }
 
             // Request permissions only after the tutorial/walkthrough is complete.
             // On first launch, WelcomeScreen handles permissions via its own launcher.
@@ -105,20 +104,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun requestAllPermissions() {
-        requestAllLocationPermission()
-        requestNotificationLocationPermission()
-    }
-
-    private fun requestAllLocationPermission() {
-        // On Android 11+ ACCESS_BACKGROUND_LOCATION must be requested separately,
-        // after the user has already granted foreground location.
+        // One request, because Android drops a second one while the first is open. On Android 11+
+        // ACCESS_BACKGROUND_LOCATION must come separately, after the user has granted foreground location.
         ActivityCompat.requestPermissions(
             this,
-            arrayOf(
-                Manifest.permission.ACCESS_COARSE_LOCATION,
-                Manifest.permission.ACCESS_FINE_LOCATION,
-            ),
-            FOREGROUND_LOCATION_PERMISSIONS,
+            (PermissionData.permissionsNeeded - Manifest.permission.ACCESS_BACKGROUND_LOCATION).toTypedArray(),
+            FOREGROUND_PERMISSIONS,
         )
     }
 
@@ -128,25 +119,14 @@ class MainActivity : AppCompatActivity() {
         grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == FOREGROUND_LOCATION_PERMISSIONS &&
-            grantResults.isNotEmpty() &&
-            grantResults[0] == PackageManager.PERMISSION_GRANTED &&
+        if (requestCode == FOREGROUND_PERMISSIONS &&
+            checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
             checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
                 this,
                 arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION),
                 BACKGROUND_LOCATION_PERMISSION,
-            )
-        }
-    }
-
-    private fun requestNotificationLocationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                NOTIFICATION_PERMISSION_CODE,
             )
         }
     }

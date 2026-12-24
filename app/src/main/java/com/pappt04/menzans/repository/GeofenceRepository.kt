@@ -2,6 +2,7 @@ package com.pappt04.menzans.repository
 
 import android.content.Context
 import androidx.core.content.edit
+import com.pappt04.menzans.geolocation.Visit
 import com.pappt04.menzans.models.EnterEventString
 import com.pappt04.menzans.models.ExitEventString
 import com.pappt04.menzans.service.MenzaApiService
@@ -15,11 +16,24 @@ class GeofenceRepository(
 ) {
     private val prefs = context.getSharedPreferences("geofence_prefs", Context.MODE_PRIVATE)
 
-    fun saveEnterTime(time: String) {
-        prefs.edit { putString("enter_time", time) }
+    /** Written at once, because the process often ends right after a geofence event. */
+    fun saveVisit(visit: Visit) {
+        prefs.edit(commit = true) {
+            putLong("entered", visit.entered)
+            putLong("exited", visit.exited ?: 0)
+            putBoolean("settled", visit.settled)
+        }
     }
 
-    fun getEnterTime(): String = prefs.getString("enter_time", "") ?: ""
+    /** The current visit, or the last one. */
+    fun getVisit(): Visit? {
+        if (!prefs.contains("entered")) return null
+        return Visit(
+            entered = prefs.getLong("entered", 0),
+            exited = prefs.getLong("exited", 0).takeIf { it != 0L },
+            settled = prefs.getBoolean("settled", false),
+        )
+    }
 
     // A geofence event can start the app's process, and then nothing has loaded the user yet.
     private suspend fun loadedUserId(): String {

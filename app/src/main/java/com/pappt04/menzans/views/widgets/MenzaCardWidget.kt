@@ -113,6 +113,7 @@ object WaitTimeWidget : GlanceAppWidget() {
     ) {
         var minutes = -1
         var lineLength = ""
+        var isUsual = false
         try {
             val api = com.pappt04.menzans.service.RetrofitClient.apiService
             val response = api.getWaitTime()
@@ -120,6 +121,7 @@ object WaitTimeWidget : GlanceAppWidget() {
                 response.body()?.let {
                     minutes = it.waittime?.toIntOrNull() ?: -1
                     lineLength = it.linelength ?: ""
+                    isUsual = it.isUsual
                 }
             }
         } catch (_: Exception) {
@@ -149,7 +151,7 @@ object WaitTimeWidget : GlanceAppWidget() {
                     ) {
                         if (minutes >= 0) {
                             Text(
-                                "$minutes",
+                                if (isUsual) "~$minutes" else "$minutes",
                                 style =
                                     TextStyle(
                                         color = GlanceTheme.colors.primary,
@@ -158,14 +160,14 @@ object WaitTimeWidget : GlanceAppWidget() {
                                     ),
                             )
                             Text(
-                                "min wait",
+                                if (isUsual) "min, usual wait" else "min wait",
                                 style =
                                     TextStyle(
                                         color = GlanceTheme.colors.onSurface,
                                         fontSize = 14.sp,
                                     ),
                             )
-                            if (lineLength.isNotEmpty()) {
+                            if (lineLength.isNotEmpty() && !isUsual) {
                                 Spacer(GlanceModifier.height(6.dp))
                                 Text(
                                     "$lineLength people in line",

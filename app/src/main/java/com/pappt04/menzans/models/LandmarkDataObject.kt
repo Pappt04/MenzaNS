@@ -5,6 +5,5 @@ import android.location.Location
 data class LandmarkDataObject(
     val key: String,
     val location: Location,
-    val radiusInMeters: Float,
     val expirationTimeInMillis: Long,
 )

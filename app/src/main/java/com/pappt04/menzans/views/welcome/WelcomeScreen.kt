@@ -60,9 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pappt04.menzans.R
-import com.pappt04.menzans.data.consts.GeofenceConstants
 import com.pappt04.menzans.data.consts.PermissionData
-import com.pappt04.menzans.geolocation.GeofenceManager
 import com.pappt04.menzans.ui.theme.LocalFieldColors
 import com.pappt04.menzans.views.common.AnimatedAppearance
 import kotlinx.coroutines.launch
@@ -105,16 +103,6 @@ fun WelcomeScreen(
         rememberLauncherForActivityResult(
             ActivityResultContracts.RequestMultiplePermissions(),
         ) { _ ->
-            val geofenceManager = GeofenceManager(context)
-            for (geofence in GeofenceConstants.LANDMARKS) {
-                geofenceManager.addGeofence(
-                    geofence.key,
-                    geofence.location,
-                    geofence.radiusInMeters,
-                    geofence.expirationTimeInMillis,
-                )
-            }
-            geofenceManager.registerGeofence()
             onCompleted()
         }
 
@@ -167,7 +155,10 @@ fun WelcomeScreen(
         if (isPermissionsPage) {
             Button(
                 onClick = {
-                    permissionLauncher.launch(PermissionData.permissionsNeeded.toTypedArray())
+                    // Android refuses the whole request when background location is in it. MainActivity asks for that next.
+                    permissionLauncher.launch(
+                        (PermissionData.permissionsNeeded - Manifest.permission.ACCESS_BACKGROUND_LOCATION).toTypedArray(),
+                    )
                 },
                 modifier =
                     Modifier

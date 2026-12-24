@@ -100,7 +100,7 @@ fun SettingsScreen(viewModel: MainViewModel, onDone: () -> Unit) {
         }
         Detail.DETECTION -> MenzaSheet(stringResource(R.string.detection_details), close) {
             NumberSlider(
-                R.string.geofence_radius, state.geofenceRadius.roundToInt(), 25..50,
+                R.string.geofence_radius, state.geofenceRadius.roundToInt(), 25..100, 5,
                 unit = " " + stringResource(R.string.m_unit), onSet = { viewModel.updateGeofenceRadius(it.toFloat()) },
             )
             NumberSlider(
@@ -128,6 +128,7 @@ internal fun SettingsContent(
     onAutoDeduct: (Boolean) -> Unit,
     onDetail: (String) -> Unit,
 ) {
+    val uriHandler = LocalUriHandler.current
     fun open(detail: Detail) = { onDetail(detail.name) }
     FieldScreen(
         header = {
@@ -161,6 +162,7 @@ internal fun SettingsContent(
         }
         Section(R.string.settings_section_more) {
             LinkRow(R.string.settings_section_permissions, "", open(Detail.PERMISSIONS))
+            LinkRow(R.string.menzans_website, "") { uriHandler.openUri(UsefulLinks.WEBSITE) }
             LinkRow(R.string.links, "", open(Detail.LINKS))
         }
         Text(

@@ -12,7 +12,6 @@ import com.pappt04.menzans.service.MenzaApiService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import java.time.Month
 import java.time.YearMonth
 import java.time.ZoneId
 import java.util.Date
@@ -22,28 +21,13 @@ class StatisticsRepository(
     private val userRepository: UserRepository,
     private val mealEventDao: MealEventDao,
 ) {
-    suspend fun getStatisticsForMonth(month: String): List<EatingStatisticsData> {
-        val monthEnum = Month.valueOf(month.uppercase())
-        val currentDate = LocalDate.now()
-        val year =
-            if (currentDate.monthValue >= monthEnum.value) {
-                currentDate.year
-            } else {
-                currentDate.year - 1
-            }
-        val yearMonth = YearMonth.of(year, monthEnum)
-        val startDate = yearMonth.atDay(1)
-        val endDate = yearMonth.atEndOfMonth()
-
-        return mealEventDao.getEventsForDateRange(startDate, endDate).map { toModel(it) }
-    }
+    suspend fun getStatisticsForMonth(month: YearMonth): List<EatingStatisticsData> =
+        mealEventDao.getEventsForDateRange(month.atDay(1), month.atEndOfMonth()).map { toModel(it) }
 
     /** @param since "HH:mm" */
-    suspend fun isLoggedToday(meal: Uitext, since: String): Boolean {
-        val today = LocalDate.now()
-        return mealEventDao.getEventsForDateRange(today, today)
+    suspend fun isLogged(date: LocalDate, meal: Uitext, since: String): Boolean =
+        mealEventDao.getEventsForDateRange(date, date)
             .any { it.mealType == findEngMeal(meal) && it.timeEntered >= since }
-    }
 
     suspend fun addMealEvent(mealData: EatingStatisticsData) {
         mealEventDao.insert(toEntity(mealData))
