@@ -251,4 +251,12 @@
         <item quantity="one">%d szavazat</item>
         <item quantity="other">%d szavazat</item>
     </plurals>
+    <string name="widget_menu">Menü és jegyek</string>
+    <string name="widget_tokens">Jegyek</string>
+    <string name="widget_wait">Várakozás</string>
+    <string name="widget_usual_wait">Ilyenkor ez a szokásos</string>
+    <plurals name="widget_tokens_left">
+        <item quantity="one">jegy</item>
+        <item quantity="other">jegy</item>
+    </plurals>
 </resources>

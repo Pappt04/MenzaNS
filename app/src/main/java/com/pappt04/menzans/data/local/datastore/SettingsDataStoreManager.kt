@@ -13,6 +13,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.pappt04.menzans.data.consts.GeofenceConstants
 import com.pappt04.menzans.models.SavedUser
 import com.pappt04.menzans.models.SettingsPreferences
+import com.pappt04.menzans.views.widgets.updateWidgets
 import kotlinx.coroutines.flow.map
 
 const val SETTINGS_DATASTORE = "settings_data"
@@ -62,6 +63,7 @@ class SettingsDataStoreManager(
             it[DINNER_NOTIFY_THRESHOLD] = settingsData.dinnerNotifyThreshold
             it[GEOFENCE_RADIUS] = settingsData.geofenceRadius
         }
+        updateWidgets(context) // They follow the colour settings.
     }
 
     /** Kept apart from the settings, so saving those can never lose it. */
