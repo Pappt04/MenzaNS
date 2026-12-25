@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
@@ -35,7 +36,7 @@ internal data class WidgetField(val background: ColorProvider, val content: Colo
 
 internal val openApp get() = GlanceModifier.clickable(actionStartActivity<MainActivity>())
 
-internal fun bigNumber(color: ColorProvider) = TextStyle(color, 40.sp, FontWeight.Bold)
+internal fun bigNumber(color: ColorProvider, size: TextUnit = 40.sp) = TextStyle(color, size, FontWeight.Bold)
 
 suspend fun updateWidgets(context: Context) {
     MenuWidget.updateAll(context)

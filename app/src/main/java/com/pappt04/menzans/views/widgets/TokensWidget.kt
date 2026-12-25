@@ -44,10 +44,10 @@ object TokensWidget : GlanceAppWidget(), KoinComponent {
                     GlanceModifier.fillMaxWidth().defaultWeight().background(field.background).padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("${tokens.count(next.ordinal)}", style = bigNumber(field.content))
+                    Text("${tokens.count(next.ordinal)}", style = bigNumber(field.content, 34.sp))
                     Text(context.getString(next.labelRes), style = TextStyle(field.muted, 15.sp, FontWeight.Medium), maxLines = 1)
                 }
-                Column(GlanceModifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+                Column(GlanceModifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                     (MealPeriod.entries - next).forEach { AmountRow(context.getString(it.labelRes), tokens.count(it.ordinal)) }
                     AmountRow(context.getString(R.string.rsd), tokens.balance)
                 }
