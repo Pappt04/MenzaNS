@@ -257,4 +257,7 @@
         <item quantity="one">%d vote</item>
         <item quantity="other">%d votes</item>
     </plurals>
+    <string name="widget_menu">Menu and tokens</string>
+    <string name="widget_tokens">Tokens</string>
+    <string name="widget_wait">Wait</string>
 </resources>

@@ -53,7 +53,20 @@
             android:permission="android.permission.BIND_JOB_SERVICE"/>
 
         <receiver
+            android:name=".views.widgets.MenuWidgetReceiver"
+            android:label="@string/widget_menu"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/menu_widget_info" />
+        </receiver>
+
+        <receiver
             android:name=".views.widgets.TokensWidgetReceiver"
+            android:label="@string/widget_tokens"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -65,6 +78,7 @@
 
         <receiver
             android:name=".views.widgets.WaitTimeWidgetReceiver"
+            android:label="@string/widget_wait"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

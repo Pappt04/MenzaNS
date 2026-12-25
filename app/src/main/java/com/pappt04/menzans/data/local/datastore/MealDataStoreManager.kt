@@ -3,11 +3,15 @@ package com.pappt04.menzans.data.local.datastore
 import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import androidx.glance.appwidget.updateAll
 import com.pappt04.menzans.models.MealPreferences
+import com.pappt04.menzans.views.widgets.MenuWidget
+import com.pappt04.menzans.views.widgets.TokensWidget
 import kotlinx.coroutines.flow.map
 
 const val MEAL_DATASTORE = "meal_data"
@@ -31,13 +35,20 @@ class MealDataStoreManager(
 
     /** Reads and writes in one transaction, so quick taps cannot overwrite each other. */
     suspend fun update(transform: (MealPreferences) -> MealPreferences) {
-        context.mealpreferenceDataStore.edit {
+        edit {
             val updated = transform(it.toMealPreferences())
             it[BREAKFAST] = updated.breakfast
             it[LUNCH] = updated.lunch
             it[DINNER] = updated.dinner
             it[BALANCE] = updated.balance
         }
+    }
+
+    /** The home screen widgets show the tokens, so every change also refreshes them. */
+    private suspend fun edit(transform: suspend (MutablePreferences) -> Unit) {
+        context.mealpreferenceDataStore.edit(transform)
+        TokensWidget.updateAll(context)
+        MenuWidget.updateAll(context)
     }
 
     private fun Preferences.toMealPreferences() =
@@ -62,7 +73,7 @@ class MealDataStoreManager(
      */
     suspend fun decrementMealCount(mealIndex: Int): Int {
         var newCount = 0
-        context.mealpreferenceDataStore.edit { prefs ->
+        edit { prefs ->
             val current = when (mealIndex) {
                 0 -> prefs[BREAKFAST] ?: 0
                 1 -> prefs[LUNCH] ?: 0
@@ -82,7 +93,7 @@ class MealDataStoreManager(
     }
 
     suspend fun clearDataStore() =
-        context.mealpreferenceDataStore.edit {
+        edit {
             Log.d("MEAL_DATASTORE_MANAGER", "Successfully cleared Datastore")
             it.clear()
         }

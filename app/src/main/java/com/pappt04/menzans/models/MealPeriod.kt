@@ -8,6 +8,8 @@ import androidx.compose.material.icons.outlined.Fastfood
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.pappt04.menzans.R
 import com.pappt04.menzans.geolocation.localTime
+import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -57,6 +59,10 @@ internal fun currentOrNextPeriod(): MealPeriod {
         ?: MealPeriod.entries.firstOrNull { now < it.minuteStart() }
         ?: MealPeriod.BREAKFAST
 }
+
+/** The day [currentOrNextPeriod] belongs to: tomorrow once dinner is over. */
+internal fun dayOfNextMeal(now: LocalDateTime = LocalDateTime.now(BELGRADE_TZ.toZoneId())): LocalDate =
+    now.toLocalDate().plusDays(if (now.hour * 60 + now.minute >= MealPeriod.DINNER.minuteEnd()) 1 else 0)
 
 internal fun MealPeriod.itemsFrom(menu: DayMenu): List<String> =
     when (this) {

@@ -2,11 +2,15 @@ package com.pappt04.menzans.views.widgets
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.action.actionStartActivity
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.components.Scaffold
@@ -23,7 +27,9 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.pappt04.menzans.data.local.datastore.MealDataStoreManager
-import kotlinx.coroutines.flow.first
+import com.pappt04.menzans.R
+import com.pappt04.menzans.models.MealPreferences
+import com.pappt04.menzans.views.MainActivity
 
 // ── Tokens Widget ───────────────────────────────────────────────────────────
 
@@ -32,13 +38,15 @@ object TokensWidget : GlanceAppWidget() {
         context: Context,
         id: GlanceId,
     ) {
-        val data = MealDataStoreManager(context).getFromDataStore().first()
+        val tokens = MealDataStoreManager(context).getFromDataStore()
         provideContent {
+            val data by tokens.collectAsState(MealPreferences())
             GlanceTheme {
                 Scaffold(
+                    modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>()),
                     titleBar = {
                         Text(
-                            "Tokens",
+                            context.getString(R.string.widget_tokens),
                             modifier = GlanceModifier.padding(horizontal = 16.dp, vertical = 10.dp),
                             style =
                                 TextStyle(
@@ -54,13 +62,13 @@ object TokensWidget : GlanceAppWidget() {
                         modifier = GlanceModifier.fillMaxSize().padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        TokenRow("Breakfast", data.breakfast)
+                        TokenRow(context.getString(R.string.breakfast), data.breakfast)
                         Spacer(GlanceModifier.height(6.dp))
-                        TokenRow("Lunch", data.lunch)
+                        TokenRow(context.getString(R.string.lunch), data.lunch)
                         Spacer(GlanceModifier.height(6.dp))
-                        TokenRow("Dinner", data.dinner)
+                        TokenRow(context.getString(R.string.dinner), data.dinner)
                         Spacer(GlanceModifier.height(10.dp))
-                        TokenRow("Balance", data.balance, bold = true)
+                        TokenRow(context.getString(R.string.balance), data.balance, bold = true)
                     }
                 }
             }
@@ -130,9 +138,10 @@ object WaitTimeWidget : GlanceAppWidget() {
         provideContent {
             GlanceTheme {
                 Scaffold(
+                    modifier = GlanceModifier.clickable(actionStartActivity<MainActivity>()),
                     titleBar = {
                         Text(
-                            "Canteen",
+                            context.getString(R.string.widget_wait),
                             modifier = GlanceModifier.padding(horizontal = 16.dp, vertical = 10.dp),
                             style =
                                 TextStyle(
@@ -160,17 +169,17 @@ object WaitTimeWidget : GlanceAppWidget() {
                                     ),
                             )
                             Text(
-                                if (isUsual) "min, usual wait" else "min wait",
+                                context.getString(R.string.min_wait),
                                 style =
                                     TextStyle(
                                         color = GlanceTheme.colors.onSurface,
                                         fontSize = 14.sp,
                                     ),
                             )
-                            if (lineLength.isNotEmpty() && !isUsual) {
+                            if (isUsual || lineLength.isNotEmpty()) {
                                 Spacer(GlanceModifier.height(6.dp))
                                 Text(
-                                    "$lineLength people in line",
+                                    if (isUsual) context.getString(R.string.usual_wait_note) else "$lineLength people in line",
                                     style =
                                         TextStyle(
                                             color = GlanceTheme.colors.secondary,
@@ -188,7 +197,7 @@ object WaitTimeWidget : GlanceAppWidget() {
                                     ),
                             )
                             Text(
-                                "No data",
+                                context.getString(R.string.no_live_wait),
                                 style =
                                     TextStyle(
                                         color = GlanceTheme.colors.secondary,
