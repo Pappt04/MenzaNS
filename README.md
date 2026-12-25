@@ -13,9 +13,9 @@ and how many meal tokens you have left.
 
 - **Queue:** the current wait, the expected crowd for the rest of the day and when it gets quieter. You can report your own wait.
 - **Canteen card:** hold the card to the phone to read your tokens, balance and last transaction over NFC. Reading never changes the card.
-- **Tokens:** use a token with one tap, or let the app count your visits by location. It warns you when you are running low.
+- **Tokens:** use a token with one tap, or let the app count your visits by location; you can undo a wrong one from the notification. It warns you when you are running low.
 - **Menu:** breakfast, lunch and dinner for every day the canteen has published.
-- **Statistics:** meals and spending by month.
+- **Statistics:** meals and spending by month, compared with the month before, and when, how long and on which day you usually eat.
 - Home screen widget, light and dark theme, English, Serbian and Hungarian.
 
 The expected crowd is a forecast, not a live count; the app shows the date it was made.
@@ -32,7 +32,7 @@ data saved in the app. To update later, install the newest APK over the old one.
 
 ## Privacy
 
-The app sends the server a random user ID, the times you enter and leave the canteen, your logged meals and the waits you report.
+The app sends the server a random user ID, the times you enter and leave the canteen, your logged meals, your votes on dishes and the waits you report.
 What it reads from the card stays on the phone. The card also holds your JMBG, which the app never decodes, shows or stores.
 See the [privacy policy](https://apollo4.duckdns.org/menzaapi/webapi/privacyPolicy) and
 [how to delete your data](https://apollo4.duckdns.org/menzaapi/webapi/dataDeletionDisclosure).

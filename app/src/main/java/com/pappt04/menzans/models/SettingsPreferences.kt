@@ -1,5 +1,7 @@
 package com.pappt04.menzans.models
 
+import com.pappt04.menzans.data.consts.GeofenceConstants
+
 data class SettingsPreferences(
     var userID: String = "",
     var language: String = "",
@@ -16,5 +18,8 @@ data class SettingsPreferences(
     var breakfastNotifyThreshold: Int = 70,
     var lunchNotifyThreshold: Int = 70,
     var dinnerNotifyThreshold: Int = 70,
-    var geofenceRadius: Float = 25f,
-)
+    var geofenceRadius: Float = GeofenceConstants.DEFAULT_RADIUS,
+) {
+    /** Warn at this many tokens left. 0 is breakfast, 1 lunch, 2 dinner. */
+    fun tokenWarning(meal: Int) = listOf(breakfastTokenWarning, lunchTokenWarning, dinnerTokenWarning)[meal]
+}

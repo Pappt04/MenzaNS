@@ -5,6 +5,8 @@ import com.pappt04.menzans.data.local.datastore.CardDataStoreManager
 import com.pappt04.menzans.data.local.datastore.MealDataStoreManager
 import com.pappt04.menzans.data.local.datastore.SettingsDataStoreManager
 import com.pappt04.menzans.data.local.room.MenzaDatabase
+import com.pappt04.menzans.geolocation.GeofenceManager
+import com.pappt04.menzans.geolocation.VisitTracker
 import com.pappt04.menzans.repository.CardRepository
 import com.pappt04.menzans.repository.GeofenceRepository
 import com.pappt04.menzans.repository.MealRepository
@@ -48,9 +50,13 @@ val appModule: Module =
         single { CardRepository(get(), androidContext()) }
         single { SettingsRepository(get()) }
         single { WaitTimeRepository(get()) }
-        single { MenuRepository(get()) }
+        single { MenuRepository(get(), get()) }
         single { StatisticsRepository(get(), get(), get()) }
         single { GeofenceRepository(get(), get(), androidContext()) }
+
+        // Visit detection
+        single { GeofenceManager(androidContext(), get()) }
+        single { VisitTracker(get(), get(), get(), get()) }
 
         // ViewModels
         viewModel { MainViewModel(get(), get(), get(), get(), get()) }

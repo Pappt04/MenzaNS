@@ -167,7 +167,8 @@
     <string name="trend_shorter">A sor rövidül.</string>
     <string name="trend_longer">A sor nő.</string>
     <string name="quiet_from">Nyugodt ettől: %1$s.</string>
-    <string name="forecast_from">Átlagos hét, nem élő adat. Előrejelzés: %1$s</string>
+    <string name="usual_wait_note">Ilyenkor ez a szokásos várakozás. Nincs friss bejelentés.</string>
+    <string name="typical_day">Átlagos nap</string>
     <string name="busiest_at">Előrejelzés: legzsúfoltabb ekkor: %1$s</string>
     <string name="use_token_breakfast">Reggelijegy felhasználása</string>
     <string name="use_token_lunch">Ebédjegy felhasználása</string>
@@ -220,5 +221,34 @@
     <plurals name="meals_expired">
         <item quantity="one">%d fel nem használt étkezés lejárt</item>
         <item quantity="other">%d fel nem használt étkezés lejárt</item>
+    </plurals>
+
+    <!-- Detection, statistics and website -->
+    <string name="undo">Visszavonás</string>
+    <string name="menzans_website">MenzaNS weboldal</string>
+    <string name="usually_at">általában %1$s</string>
+    <string name="your_habits">Szokásaid</string>
+    <string name="stat_change">Az előző hónap ugyanezen napjaihoz képest</string>
+    <string name="stat_days">Napok, amikor itt ettél</string>
+    <string name="stat_visit">Egy látogatás szokásos hossza</string>
+    <string name="stat_weekday">A legtöbb étkezés napja</string>
+    <string name="stat_saved">Megtakarítás az államilag támogatott árakkal</string>
+
+    <!-- Votes for dishes, data deletion -->
+    <string name="rate_dishes">Ételek értékelése</string>
+    <string name="rate_dishes_hint">Koppints újra a szavazatodra, ha visszavonnád.</string>
+    <string name="dish_good">%1$s: jó</string>
+    <string name="dish_bad">%1$s: rossz</string>
+    <string name="dish_rated">Már szavaztál. Szavazat módosítása</string>
+    <string name="dish_ranking">Legjobb és legrosszabb ételek</string>
+    <string name="dish_ranking_hint">A jó szavazatok aránya, legalább 5 szavazattól.</string>
+    <string name="dish_ranking_empty">Még egyik étel sem kapott 5 szavazatot. Koppints egy ételre a mai menüben, és szavazz.</string>
+    <string name="vote_failed">A szavazatodat nem sikerült menteni. Ellenőrizd az internetet, és próbáld újra.</string>
+    <string name="delete_my_data_explanation">Ez végleg törli a felhasználói azonosítódat, a rögzített étkezéseidet és a szavazataidat a szerverünkről. A telefonon tárolt adatok az alkalmazás eltávolításáig megmaradnak.</string>
+    <string name="data_deleted">A szerveren tárolt adataidat töröltük.</string>
+    <string name="data_deletion_by_mail">Küldd el az e-mailt, hogy a többit is törölhessük.</string>
+    <plurals name="dish_votes">
+        <item quantity="one">%d szavazat</item>
+        <item quantity="other">%d szavazat</item>
     </plurals>
 </resources>

@@ -54,6 +54,7 @@ import com.pappt04.menzans.data.consts.MealSample.MealSampleBudget
 import com.pappt04.menzans.viewmodels.StatisticsViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.YearMonth
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,7 +63,7 @@ fun AddMealDialog(
     context: Context,
     day: MutableState<LocalDate>,
     viewModel: StatisticsViewModel,
-    monthName: String
+    month: YearMonth
 ) {
     val timeofEnter = remember { mutableStateOf("") }
     val showEnterDialog = remember { mutableStateOf(false) }
@@ -195,7 +196,7 @@ fun AddMealDialog(
                                     selectedMeal,
                                 )
                                 scope.launch {
-                                    viewModel.addMealEvent(statisticsMeal, monthName)
+                                    viewModel.addMealEvent(statisticsMeal, month)
                                 }
                             } catch (_: Exception) {
                             }

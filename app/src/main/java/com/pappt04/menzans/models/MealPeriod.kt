@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.outlined.Fastfood
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.pappt04.menzans.R
+import com.pappt04.menzans.geolocation.localTime
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -35,6 +36,17 @@ internal enum class MealPeriod(
     fun minuteStart() = startH * 60 + startM
 
     fun minuteEnd() = endH * 60 + endM
+}
+
+/** The meal a visit overlaps the most, so queueing before the doors open and eating past closing count too. */
+internal fun mealDuring(entered: Long, exited: Long): MealPeriod? {
+    val from = localTime(entered, BELGRADE_TZ.toZoneId())
+    val to = localTime(exited, BELGRADE_TZ.toZoneId())
+    if (from.toLocalDate() != to.toLocalDate()) return null
+
+    fun overlap(meal: MealPeriod) =
+        minOf(to.hour * 60 + to.minute, meal.minuteEnd()) - maxOf(from.hour * 60 + from.minute, meal.minuteStart())
+    return MealPeriod.entries.maxBy(::overlap).takeIf { overlap(it) > 0 }
 }
 
 internal fun currentOrNextPeriod(): MealPeriod {

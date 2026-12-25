@@ -41,7 +41,6 @@ fun CalendarMonthView(
     canAdd: Boolean,
     viewModel: StatisticsViewModel
 ) {
-    val monthName = yearMonth.month.name
     val startOfMonth = yearMonth.atDay(1)
     val totalDays = yearMonth.lengthOfMonth()
     val startDayOfWeekIndex = startOfMonth.dayOfWeek.value - 1
@@ -173,7 +172,7 @@ fun CalendarMonthView(
             Column {
                 HorizontalDivider(modifier = Modifier.padding(10.dp))
 
-                ConsumedMealsDay(monthName, selectedDay, data, viewModel)
+                ConsumedMealsDay(yearMonth, selectedDay, data, viewModel)
 
                 if (canAdd) Button(
                     onClick = { showDialog.value = true },
@@ -189,7 +188,7 @@ fun CalendarMonthView(
                         context = LocalContext.current,
                         selectedDay,
                         viewModel,
-                        monthName
+                        yearMonth
                     )
             }
         }
@@ -199,7 +198,7 @@ fun CalendarMonthView(
 
 @Composable
 fun ConsumedMealsDay(
-    monthName: String,
+    month: YearMonth,
     day: MutableState<LocalDate>,
     data: List<EatingStatisticsData>,
     viewModel: StatisticsViewModel
@@ -219,7 +218,7 @@ fun ConsumedMealsDay(
         )
         for (d in data) {
             if (d.date == day.value)
-                MealView(d, viewModel, monthName)
+                MealView(d, viewModel, month)
         }
     }
 }
@@ -228,7 +227,7 @@ fun ConsumedMealsDay(
 fun MealView(
     mealEvent: EatingStatisticsData,
     viewModel: StatisticsViewModel,
-    monthName: String
+    month: YearMonth
 ) {
     val scope = rememberCoroutineScope()
 
@@ -259,7 +258,7 @@ fun MealView(
                     .size(48.dp)
                     .clickable {
                         scope.launch {
-                            viewModel.removeMealEvent(mealEvent, monthName)
+                            viewModel.removeMealEvent(mealEvent, month)
                         }
                     }
                     .padding(12.dp)

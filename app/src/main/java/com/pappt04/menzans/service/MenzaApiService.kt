@@ -2,6 +2,8 @@ package com.pappt04.menzans.service
 
 import com.pappt04.menzans.data.consts.AppConfig.BASE_API_NAME
 import com.pappt04.menzans.models.DayMenu
+import com.pappt04.menzans.models.DishVote
+import com.pappt04.menzans.models.Dishes
 import com.pappt04.menzans.models.EnterEventString
 import com.pappt04.menzans.models.ExitEventString
 import com.pappt04.menzans.models.MealEventString
@@ -81,4 +83,14 @@ interface MenzaApiService {
     @Headers("Accept: application/json")
     @GET("$BASE_API_NAME/menu/week")
     suspend fun getWeekMenu(): Response<Map<String, DayMenu>>
+
+    @Headers("Accept: application/json")
+    @GET("$BASE_API_NAME/dishes")
+    suspend fun getDishes(): Response<Dishes>
+
+    @Headers("Content-Type: application/json")
+    @POST("$BASE_API_NAME/dishes/vote")
+    suspend fun voteForDish(
+        @Body vote: DishVote,
+    ): Response<Void>
 }

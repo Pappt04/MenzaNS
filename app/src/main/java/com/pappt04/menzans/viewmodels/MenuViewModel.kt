@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pappt04.menzans.R
 import com.pappt04.menzans.models.DayMenu
+import com.pappt04.menzans.models.Dishes
 import com.pappt04.menzans.models.Uitext
 import com.pappt04.menzans.repository.MenuRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,6 +82,7 @@ class MenuViewModel(
     fun refreshWeekMenu() {
         if (isFetchingWeek) return
         _weekMenu.value = null
+        fetchDishes()
         fetchWeekMenu()
     }
 
@@ -108,6 +110,32 @@ class MenuViewModel(
             } finally {
                 isFetchingWeek = false
             }
+        }
+    }
+
+    // --- Votes for dishes ---
+
+    private val _dishes = MutableStateFlow<Dishes?>(null)
+    val dishes: StateFlow<Dishes?> = _dishes.asStateFlow()
+
+    private val _voteFailed = MutableStateFlow(false)
+    val voteFailed: StateFlow<Boolean> = _voteFailed.asStateFlow()
+
+    private val _isVoting = MutableStateFlow(false)
+    val isVoting: StateFlow<Boolean> = _isVoting.asStateFlow()
+
+    fun fetchDishes() {
+        _voteFailed.value = false
+        viewModelScope.launch { menuRepository.getDishes()?.let { _dishes.value = it } }
+    }
+
+    fun vote(dish: String, vote: Int) {
+        if (_isVoting.value) return
+        _isVoting.value = true
+        viewModelScope.launch {
+            _voteFailed.value = !menuRepository.vote(dish, vote)
+            menuRepository.getDishes()?.let { _dishes.value = it }
+            _isVoting.value = false
         }
     }
 

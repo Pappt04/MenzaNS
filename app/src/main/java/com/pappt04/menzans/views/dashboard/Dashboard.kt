@@ -59,6 +59,7 @@ import com.pappt04.menzans.models.indexAt
 import com.pappt04.menzans.models.itemsFrom
 import com.pappt04.menzans.models.nowMinutesBelgrade
 import com.pappt04.menzans.models.queueBars
+import com.pappt04.menzans.models.QueueLevel
 import com.pappt04.menzans.models.queueLevel
 import com.pappt04.menzans.models.quietFrom
 import com.pappt04.menzans.notifications.sendTopUpReminder
@@ -80,8 +81,6 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.time.format.TextStyle
 
 /** What the home screen needs to draw the queue and the menu. */
@@ -189,8 +188,13 @@ fun DashboardScreen(
             onSettings = onSettings,
             onShare = wait.minutes?.let { minutes ->
                 {
+                    val text = if (wait.isUsual) {
+                        "Hej! Na menzu se u ovo doba obično čeka oko $minutes minuta."
+                    } else {
+                        "Hej! Video sam da $minutes minuta treba čekati na menzu."
+                    }
                     val send = Intent(Intent.ACTION_SEND)
-                        .putExtra(Intent.EXTRA_TEXT, "Hej! Video sam da $minutes minuta treba čekati na menzu.")
+                        .putExtra(Intent.EXTRA_TEXT, text)
                         .setType("text/plain")
                     context.startActivity(Intent.createChooser(send, null))
                 }
@@ -250,6 +254,7 @@ internal fun HomeContent(
     val level = state.wait.minutes?.takeIf { state.isOpen }?.let { minutes ->
         val busyAbove = settings.run { listOf(breakfastNotifyThreshold, lunchNotifyThreshold, dinnerNotifyThreshold) }[current]
         queueLevel(minutes, state.bars.getOrNull(now)?.busy, busyAbove)
+            .let { if (state.wait.isUsual && it == QueueLevel.LONG) QueueLevel.USUALLY_BUSY else it }
     }
     val target = if (level?.busy == true) LocalBusyFieldColors.current else LocalFieldColors.current
     val background by animateColorAsState(target.background, label = "field")
@@ -305,10 +310,9 @@ internal fun HomeContent(
             BigWait(state)
             WaitNote(state, colors)
             QueueChart(state.bars, now, colors)
-            if (state.bars.isNotEmpty() && state.wait.forecastFrom != null) {
-                val made = state.wait.forecastFrom.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(appLocale()))
+            if (state.bars.isNotEmpty()) {
                 Text(
-                    stringResource(R.string.forecast_from, made),
+                    stringResource(R.string.typical_day),
                     color = colors.muted,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 4.dp),
@@ -337,7 +341,7 @@ private fun BigWait(state: HomeState) {
     when {
         !state.isOpen -> Text(formatMinute(state.period.minuteStart()), style = bigNumber(104.dp), maxLines = 1)
         minutes != null -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("$minutes", style = bigNumber(120.dp), modifier = Modifier.alignByBaseline())
+            Text(if (state.wait.isUsual) "~$minutes" else "$minutes", style = bigNumber(120.dp), modifier = Modifier.alignByBaseline())
             Text(
                 stringResource(R.string.min_wait),
                 style = MaterialTheme.typography.headlineSmall,
@@ -357,6 +361,7 @@ private fun WaitNote(state: HomeState, colors: FieldColors) {
     if (!state.isOpen) return
     val trend = state.wait.trend
     val note = listOfNotNull(
+        if (state.wait.isUsual) stringResource(R.string.usual_wait_note) else null,
         if (trend < 0) stringResource(R.string.trend_shorter) else if (trend > 0) stringResource(R.string.trend_longer) else null,
         quietFrom(state.bars, state.nowMinute)?.let { stringResource(R.string.quiet_from, formatMinute(it)) },
     ).joinToString(" ")

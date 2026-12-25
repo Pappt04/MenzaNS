@@ -1,5 +1,8 @@
 package com.pappt04.menzans.views.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Scaffold
@@ -66,10 +69,22 @@ fun MenzaScaffold(mainViewModel: MainViewModel) {
         contentWindowInsets = WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbarHostState, Modifier.fillMaxWidth()) },
         bottomBar = {
-            if (route != Screen.SettingsScreen.route) MenzaBottomNavigation(navController, route)
+            AnimatedVisibility(
+                visible = route != Screen.SettingsScreen.route,
+                enter = slideInVertically(screenMotion) { it },
+                exit = slideOutVertically(screenMotion) { it },
+            ) { MenzaBottomNavigation(navController, route) }
         },
     ) { padding ->
-        NavHost(navController, startDestination = Screen.DashboardScreen.route) {
+        // Switching tabs can count as going back too, so both ways use the same transitions.
+        NavHost(
+            navController,
+            startDestination = Screen.DashboardScreen.route,
+            enterTransition = { screenEnter() },
+            exitTransition = { screenExit() },
+            popEnterTransition = { screenEnter() },
+            popExitTransition = { screenExit() },
+        ) {
             composable(Screen.DashboardScreen.route) {
                 DashboardScreen(padding, snackbarHostState, canScan, openSettings)
             }

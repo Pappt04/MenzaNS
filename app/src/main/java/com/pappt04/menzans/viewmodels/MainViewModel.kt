@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pappt04.menzacard.CardScan
 import com.pappt04.menzacard.MenzaCardReader
+import com.pappt04.menzans.data.consts.GeofenceConstants
 import com.pappt04.menzans.models.MealPreferences
 import com.pappt04.menzans.models.SettingsPreferences
 import com.pappt04.menzans.models.updatedFrom
@@ -40,7 +41,7 @@ data class MainUiState(
     val breakfastNotifyThreshold: Int = 70,
     val lunchNotifyThreshold: Int = 70,
     val dinnerNotifyThreshold: Int = 70,
-    val geofenceRadius: Float = 25f,
+    val geofenceRadius: Float = GeofenceConstants.DEFAULT_RADIUS,
 )
 
 class MainViewModel(
@@ -101,6 +102,14 @@ class MainViewModel(
                         ),
                     isLoaded = true,
                 )
+        }
+    }
+
+    fun deleteMyData(onResult: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val isDeleted = userRepository.deleteUser()
+            _uiState.value = _uiState.value.copy(userId = userRepository.getUserId(), contactId = userRepository.getContactId())
+            onResult(isDeleted)
         }
     }
 

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
@@ -22,6 +23,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -100,7 +102,7 @@ fun SettingsScreen(viewModel: MainViewModel, onDone: () -> Unit) {
         }
         Detail.DETECTION -> MenzaSheet(stringResource(R.string.detection_details), close) {
             NumberSlider(
-                R.string.geofence_radius, state.geofenceRadius.roundToInt(), 25..50,
+                R.string.geofence_radius, state.geofenceRadius.roundToInt(), 25..100, 5,
                 unit = " " + stringResource(R.string.m_unit), onSet = { viewModel.updateGeofenceRadius(it.toFloat()) },
             )
             NumberSlider(
@@ -113,7 +115,7 @@ fun SettingsScreen(viewModel: MainViewModel, onDone: () -> Unit) {
                 PermissionRow(type, texts)
             }
         }
-        Detail.LINKS -> LinksSheet(state.contactId, close)
+        Detail.LINKS -> LinksSheet(state.contactId, viewModel, close)
         null -> {}
     }
 }
@@ -128,6 +130,7 @@ internal fun SettingsContent(
     onAutoDeduct: (Boolean) -> Unit,
     onDetail: (String) -> Unit,
 ) {
+    val uriHandler = LocalUriHandler.current
     fun open(detail: Detail) = { onDetail(detail.name) }
     FieldScreen(
         header = {
@@ -161,6 +164,7 @@ internal fun SettingsContent(
         }
         Section(R.string.settings_section_more) {
             LinkRow(R.string.settings_section_permissions, "", open(Detail.PERMISSIONS))
+            LinkRow(R.string.menzans_website, "") { uriHandler.openUri(UsefulLinks.WEBSITE) }
             LinkRow(R.string.links, "", open(Detail.LINKS))
         }
         Text(
@@ -288,8 +292,9 @@ private fun PermissionRow(type: String, texts: AppPermission) {
 }
 
 @Composable
-private fun LinksSheet(contactId: String, onClose: () -> Unit) {
+private fun LinksSheet(contactId: String, viewModel: MainViewModel, onClose: () -> Unit) {
     val context = LocalContext.current
+    var confirming by rememberSaveable { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
 
     @Composable
@@ -308,9 +313,29 @@ private fun LinksSheet(contactId: String, onClose: () -> Unit) {
             ) {}
             SettingRow(
                 stringResource(R.string.delete_my_data),
-                Modifier.clickable(role = Role.Button) { context.mailDeveloper(contactId, "Hello, please delete my data") },
+                Modifier.clickable(role = Role.Button) { confirming = true },
             ) {}
         }
+    }
+    if (confirming) {
+        AlertDialog(
+            onDismissRequest = { confirming = false },
+            title = { Text(stringResource(R.string.delete_my_data)) },
+            text = { Text(stringResource(R.string.delete_my_data_explanation)) },
+            dismissButton = { TextButton({ confirming = false }) { Text(stringResource(R.string.discard)) } },
+            confirmButton = {
+                TextButton({
+                    confirming = false
+                    viewModel.deleteMyData { isDeleted ->
+                        // What is left has to be deleted by hand: everything, or an ID from before the tokens.
+                        val remaining = viewModel.uiState.value.contactId
+                        val message = if (isDeleted && remaining.isEmpty()) R.string.data_deleted else R.string.data_deletion_by_mail
+                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                        if (remaining.isNotEmpty()) context.mailDeveloper(remaining, "Hello, please delete my data")
+                    }
+                }) { Text(stringResource(R.string.delete_my_data), color = MaterialTheme.colorScheme.error) }
+            },
+        )
     }
 }
 

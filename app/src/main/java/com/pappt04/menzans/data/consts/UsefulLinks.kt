@@ -4,6 +4,8 @@ import com.pappt04.menzans.R
 import com.pappt04.menzans.models.Uitext
 
 object UsefulLinks {
+    const val WEBSITE = "https://apollo4.duckdns.org/menzans/"
+
     data class LinkContainer(
         val name: Uitext,
         val link: String,
