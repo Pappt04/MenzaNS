@@ -14,7 +14,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val lightScheme = lightColorScheme(
+internal val lightScheme = lightColorScheme(
     primary = primaryLight,
     onPrimary = onPrimaryLight,
     primaryContainer = primaryContainerLight,
@@ -52,7 +52,7 @@ private val lightScheme = lightColorScheme(
     surfaceContainerHighest = surfaceContainerHighestLight,
 )
 
-private val darkScheme = darkColorScheme(
+internal val darkScheme = darkColorScheme(
     primary = primaryDark,
     onPrimary = onPrimaryDark,
     primaryContainer = primaryContainerDark,
@@ -112,8 +112,8 @@ data class FieldColors(
     val chartNext: Color,
 )
 
-private val lightField = FieldColors(primaryLight, Color.White, Color(0xFFDBE7F6), Color(0xFF5C80AD), Color(0xFFA6BFDE))
-private val darkField = FieldColors(Color(0xFF1C3658), Color.White, Color(0xFFCFDEF2), Color(0xFF36567F), Color(0xFF7898C4))
+internal val lightField = FieldColors(primaryLight, Color.White, Color(0xFFDBE7F6), Color(0xFF5C80AD), Color(0xFFA6BFDE))
+internal val darkField = FieldColors(Color(0xFF1C3658), Color.White, Color(0xFFCFDEF2), Color(0xFF36567F), Color(0xFF7898C4))
 private val lightBusyField = FieldColors(Color(0xFFC4141C), Color.White, Color(0xFFFFE0DE), Color(0xFFD9565B), Color(0xFFF0A3A3))
 private val darkBusyField = FieldColors(Color(0xFF7A1216), Color.White, Color(0xFFFFE0DE), Color(0xFF9C4044), Color(0xFFCF8587))
 

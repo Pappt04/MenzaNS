@@ -8,10 +8,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import androidx.glance.appwidget.updateAll
 import com.pappt04.menzans.models.MealPreferences
-import com.pappt04.menzans.views.widgets.MenuWidget
-import com.pappt04.menzans.views.widgets.TokensWidget
+import com.pappt04.menzans.views.widgets.updateWidgets
 import kotlinx.coroutines.flow.map
 
 const val MEAL_DATASTORE = "meal_data"
@@ -47,8 +45,7 @@ class MealDataStoreManager(
     /** The home screen widgets show the tokens, so every change also refreshes them. */
     private suspend fun edit(transform: suspend (MutablePreferences) -> Unit) {
         context.mealpreferenceDataStore.edit(transform)
-        TokensWidget.updateAll(context)
-        MenuWidget.updateAll(context)
+        updateWidgets(context)
     }
 
     private fun Preferences.toMealPreferences() =
