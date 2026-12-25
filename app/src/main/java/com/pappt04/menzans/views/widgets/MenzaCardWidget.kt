@@ -179,7 +179,7 @@ object WaitTimeWidget : GlanceAppWidget() {
                             if (isUsual || lineLength.isNotEmpty()) {
                                 Spacer(GlanceModifier.height(6.dp))
                                 Text(
-                                    if (isUsual) context.getString(R.string.usual_wait_note) else "$lineLength people in line",
+                                    if (isUsual) context.getString(R.string.usual_wait_note) else "${context.getString(R.string.queue_size)}: $lineLength",
                                     style =
                                         TextStyle(
                                             color = GlanceTheme.colors.secondary,
