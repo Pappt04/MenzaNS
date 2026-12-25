@@ -254,4 +254,5 @@
     <string name="widget_menu">Menu and tokens</string>
     <string name="widget_tokens">Tokens</string>
     <string name="widget_wait">Wait</string>
+    <string name="widget_usual_wait">Usual at this hour</string>
 </resources>

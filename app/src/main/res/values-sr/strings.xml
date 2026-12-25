@@ -260,4 +260,5 @@
     <string name="widget_menu">Jelovnik i bonovi</string>
     <string name="widget_tokens">Bonovi</string>
     <string name="widget_wait">Čekanje</string>
+    <string name="widget_usual_wait">Uobičajeno u ovo doba</string>
 </resources>
