@@ -255,4 +255,7 @@
     <string name="widget_tokens">Jegyek</string>
     <string name="widget_wait">Várakozás</string>
     <string name="widget_usual_wait">Ilyenkor ez a szokásos</string>
+    <plurals name="widget_tokens_left">
+        <item quantity="other">jegy</item>
+    </plurals>
 </resources>

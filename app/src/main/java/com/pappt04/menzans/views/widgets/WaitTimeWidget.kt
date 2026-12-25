@@ -59,7 +59,7 @@ object WaitTimeWidget : GlanceAppWidget(), KoinComponent {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (!isOpen) Text(context.getString(R.string.opens_at), style = TextStyle(field.muted, 15.sp))
-                    Text(number, style = bigNumber(field.content), maxLines = 1)
+                    Text(number, style = bigNumber(field.content, if (isOpen) 40.sp else 30.sp), maxLines = 1)
                     Text(context.getString(label), style = TextStyle(field.content, 15.sp, FontWeight.Medium))
                     if (note != null) Text(note, GlanceModifier.padding(top = 6.dp), TextStyle(field.muted, 13.sp))
                 }

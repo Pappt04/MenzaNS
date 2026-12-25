@@ -69,9 +69,10 @@ object MenuWidget : GlanceAppWidget(), KoinComponent {
                             style = TextStyle(field.muted, 14.sp),
                         )
                     }
-                    Text("${tokens.count(period.ordinal)}", style = bigNumber(field.content))
+                    val left = tokens.count(period.ordinal)
+                    Text("$left", style = bigNumber(field.content))
                     Text(
-                        context.getString(R.string.widget_tokens).lowercase(),
+                        context.resources.getQuantityString(R.plurals.widget_tokens_left, left),
                         GlanceModifier.padding(start = 6.dp),
                         TextStyle(field.muted, 14.sp),
                     )
