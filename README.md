@@ -16,7 +16,7 @@ and how many meal tokens you have left.
 - **Tokens:** use a token with one tap, or let the app count your visits by location; you can undo a wrong one from the notification. It warns you when you are running low.
 - **Menu:** breakfast, lunch and dinner for every day the canteen has published.
 - **Statistics:** meals and spending by month, compared with the month before, and when, how long and on which day you usually eat.
-- Home screen widget, light and dark theme, English, Serbian and Hungarian.
+- Home screen widgets for the menu, tokens and waiting time, light and dark theme, English, Serbian and Hungarian.
 
 The expected crowd is a forecast, not a live count; the app shows the date it was made.
 
