@@ -30,6 +30,12 @@ The app is currently not on Google Play. You need Android 11 or newer.
 If Android refuses to update an older MenzaNS, that one was signed with a different key. Uninstall it first; this deletes the
 data saved in the app. To update later, install the newest APK over the old one.
 
+### Automatic updates
+
+[Obtainium](https://obtainium.imranr.dev) is a free app that tells you about new MenzaNS releases and installs them from GitHub.
+Install it, then [add MenzaNS](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Pappt04/MenzaNS),
+or paste `https://github.com/Pappt04/MenzaNS` under **Add App**.
+
 ## Privacy
 
 The app sends the server a random user ID, the times you enter and leave the canteen, your logged meals, your votes on dishes and the waits you report.
